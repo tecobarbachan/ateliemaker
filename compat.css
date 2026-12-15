@@ -1,0 +1,89 @@
+/* Gerado por _ferramentas/compat.js — compatibilidade com iPhone/iPad (iOS 12+) e Android 5+.
+   Só tem efeito em navegadores antigos; não edite à mão. */
+/* tamanhos fluidos (clamp/min/max) */
+@supports not (width:clamp(1px,1px,1px)){
+body{padding-left:22px;padding-right:22px}
+.desk{padding:16px}
+.head{gap:18px 16px}
+.kick{font-size:12px}
+h1{font-size:38px}
+.table{gap:16px}
+.burst span{font-size:18px}
+.win h2{font-size:26px}
+.inside h2{font-size:34px}
+.cards{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.desk{padding:4px}
+.page h1{font-size:34px}
+.sec h2{font-size:28px}
+.prose p.big{font-size:22px}
+.slab h3{font-size:24px}
+.lead{font-size:17px}
+.sub{font-size:24px}
+.cards.c4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.cards.c3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cards.c2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+@media (max-width:640px){
+body{padding-left:14px;padding-right:14px}
+}
+}
+@supports not (width:clamp(1px,1px,1px)){
+@media (max-width:420px){
+.cards{grid-template-columns:1fr}
+.cards.c4{grid-template-columns:1fr}
+.cards.c3{grid-template-columns:1fr}
+.cards.c2{grid-template-columns:1fr}
+}
+}
+/* aspect-ratio */
+@supports not (aspect-ratio:1){
+.burst::before{content:"";padding-top:100%;grid-area:1/1}
+.burst > *{grid-area:1/1}
+}
+/* propriedades lógicas */
+@supports not (padding-block:1px){
+body{padding-top:26px;padding-bottom:48px}
+.burst svg{top:0;right:0;bottom:0;left:0}
+.stagewrap::before{top:-11px;right:-13px;bottom:-9px;left:-9px}
+.bg{top:0;right:-14px;bottom:0;left:-14px}
+.stagewrap::before{top:-78px;right:-96px;bottom:-64px;left:-92px}
+@media (max-width:640px){
+body{padding-top:20px;padding-bottom:36px}
+.stagewrap::before{top:-8px;right:-6px;bottom:-6px;left:-6px}
+.stagewrap::before{top:-20px;right:-10px;bottom:-18px;left:-10px}
+}
+}
+/* overflow: clip */
+@supports not (overflow:clip){
+body{overflow-x:hidden}
+html{overflow-x:hidden}body{position:relative}
+}
+/* :focus-visible em listas de seletores */
+/* gap em flexbox (classe no-flexgap posta pelo app.js) */
+.no-flexgap .tallywrap > * + *{margin-top:10px}
+.no-flexgap .tally > * + *{margin-top:6px}
+.no-flexgap .n > * + *{margin-left:8px}
+.no-flexgap .col > * + *{margin-top:20px}
+.no-flexgap .center > * + *{margin-top:16px}
+.no-flexgap .keys > * + *{margin-left:10px}
+.no-flexgap .bar > *{margin-right:12px;margin-bottom:12px}
+.no-flexgap .win > * + *{margin-top:10px}
+.no-flexgap .win .row > *{margin-right:12px;margin-bottom:12px}
+.no-flexgap .dock > * + *{margin-top:16px}
+.no-flexgap .dockfoot > *{margin-right:18px;margin-bottom:8px}
+.no-flexgap .lock > * + *{margin-left:16px}
+.no-flexgap .chips > *{margin-right:8px;margin-bottom:8px}
+.no-flexgap .chip > * + *{margin-left:6px}
+.no-flexgap .nav > *{margin-right:22px;margin-bottom:12px}
+.no-flexgap .links > *{margin-right:10px;margin-bottom:10px}
+.no-flexgap .slab > * + *{margin-top:10px}
+.no-flexgap .btnrow > *{margin-right:12px;margin-bottom:12px}
+.no-flexgap .toc > *{margin-right:10px;margin-bottom:10px}
+@media (max-width:1020px){
+.no-flexgap .col > * + *,.no-flexgap .col.r > * + *{margin-top:0;margin-left:0;}
+}
+@media (max-width:640px){
+.no-flexgap .tallywrap > * + *{margin-top:0;margin-left:0;margin-left:14px}
+.no-flexgap .tally > * + *{margin-top:0;margin-left:0;margin-left:14px}
+}
+/* prefixos */
+.n.done b{-webkit-text-decoration-color:var(--orange)}
