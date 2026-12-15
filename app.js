@@ -1,6 +1,6 @@
-/* app.js — transforma o site do Ateliê MAKER em app instalável.
-   1. Guarda o site no aparelho (service worker) para funcionar sem internet.
-   2. Mostra o botão "Instalar o app" com o passo certo para cada aparelho.
+/* app.js — scripts do site do Ateliê MAKER.
+   1. Remove o service worker antigo do site (o app agora é só o jogo, em /jogo/).
+   2. Mostra o convite para instalar o jogo.
    3. Faz o jogo de circuitos responder ao toque em iPhones e iPads antigos (iOS 12),
       que não têm "pointer events".
    Escrito em JavaScript antigo (ES5) de propósito, para rodar em aparelhos antigos. */
@@ -14,29 +14,16 @@
   var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   if (instalado) html.className += ' no-app';
 
-  /* ---------- 1. service worker ---------- */
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    });
+  /* ---------- 1. o site não é mais app: remove o service worker antigo do site ---------- */
+  if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+    navigator.serviceWorker.getRegistrations().then(function (rs) {
+      for (var i = 0; i < rs.length; i++) if (rs[i].scope.indexOf('/jogo/') < 0) rs[i].unregister();
+    }).catch(function () {});
   }
 
-  /* ---------- 2. botão Instalar ---------- */
-  var pedido = null;
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; });
-  window.addEventListener('appinstalled', function () {
-    var b = doc.getElementById('appbox'); if (b) b.parentNode.removeChild(b);
-  });
-
-  function passos() {
-    if (ehIOS) return 'No iPhone ou iPad: abra este site no <b>Safari</b>, toque em <b>Compartilhar</b> (o quadrado com a seta para cima) e escolha <b>Adicionar à Tela de Início</b>.';
-    if (ehAndroid) return 'No Android: abra no <b>Chrome</b>, toque no menu <b>⋮</b> (três pontinhos) e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.';
-    if (ehMacSafari) return 'No Mac com Safari: menu <b>Arquivo › Adicionar ao Dock</b> (macOS Sonoma ou mais novo). No Chrome do Mac: clique no ícone de instalar, no fim da barra de endereço.';
-    return 'No computador: use o Chrome ou o Edge e clique no ícone de instalar, no fim da barra de endereço (ou no menu <b>⋮ › Transmitir, salvar e compartilhar › Instalar página como app</b>).';
-  }
-
+  /* ---------- 2. convite para instalar o jogo ---------- */
   function montarCaixa() {
-    if (instalado || doc.getElementById('appbox')) return;
+    if (doc.getElementById('appbox') || /app\.html$/.test(location.pathname)) return;
     var foot = doc.querySelector('.foot');
     if (!foot) return;
     var css = doc.createElement('style');
@@ -45,41 +32,17 @@
       '.appbox img{width:56px;height:56px;border-radius:13px;margin:0 16px 0 0;-webkit-flex:none;flex:none}' +
       '.appbox .txt{-webkit-box-flex:1;-webkit-flex:1 1 220px;flex:1 1 220px;margin:6px 16px 6px 0}' +
       '.appbox h3{font-family:var(--display,sans-serif);font-weight:400;font-size:22px;line-height:1.1;margin:0 0 4px}' +
-      '.appbox p{margin:0;color:var(--soft,#6b5a50);font-size:15px;line-height:1.4}' +
-      '.appbox .passos{-webkit-flex-basis:100%;flex-basis:100%;width:100%;margin:14px 0 2px;padding:12px 14px;background:#fff;border-radius:10px;border:2px dashed var(--orange,#e8782b);font-size:15px;line-height:1.45}' +
-      '.appbox .passos[hidden]{display:none}' +
-      '.no-app .appbox{display:none}';
+      '.appbox p{margin:0;color:var(--soft,#6b5a50);font-size:15px;line-height:1.4}';
     doc.head.appendChild(css);
     var box = doc.createElement('div');
     box.className = 'appbox'; box.id = 'appbox';
     box.innerHTML =
       '<img src="icons/apple-touch-icon.png" alt="">' +
-      '<div class="txt"><h3>Leve o Ateliê no bolso</h3><p>Instale o app no celular, tablet ou computador e jogue o circuito mesmo sem internet.</p></div>' +
-      '<button type="button" class="cta" id="appbtn">Instalar o app</button>' +
-      '<div class="passos" id="apppassos" hidden></div>';
+      '<div class="txt"><h3>Leve o jogo no bolso</h3><p>Instale o Ligue o LED no iPhone, iPad ou Android e jogue mesmo sem internet.</p></div>' +
+      '<a class="cta" href="app.html">Instalar o jogo</a>';
     foot.parentNode.insertBefore(box, foot);
-    doc.getElementById('appbtn').addEventListener('click', function () {
-      if (pedido) {
-        pedido.prompt();
-        if (pedido.userChoice) pedido.userChoice.then(function () { pedido = null; });
-        return;
-      }
-      var p = doc.getElementById('apppassos');
-      p.innerHTML = passos();
-      p.hidden = !p.hidden;
-    });
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', montarCaixa); else montarCaixa();
-
-  /* links "App Android": abre a instalação direto quando o navegador permite */
-  doc.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('[data-instalar]') : null;
-    if (!a || !pedido) return;
-    e.preventDefault();
-    pedido.prompt();
-    if (pedido.userChoice) pedido.userChoice.then(function () { pedido = null; });
-  });
-
 
   /* ---------- 3. toque no jogo em aparelhos sem pointer events ---------- */
   if (!window.PointerEvent) {
