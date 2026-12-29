@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6ead0">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
+<script>/* aparelhos antigos: detecta suporte a gap em flexbox */(function(){var d=document.createElement("div"),h=document.documentElement;d.style.display="flex";d.style.flexDirection="column";d.style.rowGap="1px";d.appendChild(document.createElement("div"));d.appendChild(document.createElement("div"));h.appendChild(d);var ok=d.scrollHeight===1;h.removeChild(d);if(!ok)h.className+=" no-flexgap"})();</script>
+<title>Para escolas — Ateliê MAKER</title>
+<meta name="description" content="Atividades extraclasse de arte, tecnologia e cultura maker para escolas, do 1º ano ao Ensino Médio. Turmas a partir de março de 2027.">
+<meta property="og:title" content="Para escolas — Ateliê MAKER"><meta property="og:description" content="Atividades extraclasse de arte, tecnologia e cultura maker para escolas, do 1º ano ao Ensino Médio. Turmas a partir de março de 2027."><meta property="og:type" content="website"><meta property="og:url" content="https://www.ateliemaker.com/escolas.html"><meta property="og:image" content="https://www.ateliemaker.com/jogo/capa-circuitos.jpg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="compat.css">
+<script src="app.js" defer></script>
+
+<style>
+.abre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.page .abre .hero{max-width:none;margin:0}
+.mostra{display:block;overflow:hidden;padding:0;text-decoration:none;color:var(--navy)}
+.mostra img{display:block;width:100%;height:auto;border-bottom:2.5px solid var(--ln)}
+.mostra span{display:block;padding:12px 16px 14px;font-size:15px;line-height:1.4}
+.mostra:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.momentos{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 24px}
+.momentos li{position:relative;padding:24px 16px 16px;background:#fffaf0;border:2.5px solid var(--ln);border-radius:8px}
+.momentos b.no{position:absolute;left:-10px;top:-16px;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--sun);font-family:var(--display);font-weight:400;font-size:21px;line-height:39px;text-align:center}
+.momentos h3{font-size:23px;margin:0 0 6px;line-height:1.1}.momentos p{margin:0;font-size:15.5px}
+.frase{margin:34px 0 0;padding:22px 26px;background:var(--sun);border:2.5px solid var(--ln);border-radius:10px;color:var(--navy)}
+.frase strong{display:block;font-family:var(--display);font-weight:400;font-size:30px;font-size:clamp(26px,3.8vw,42px);line-height:1.05;margin-bottom:8px}
+.frase p{margin:0;max-width:66ch}
+.publico{margin:0;font-family:var(--mono);font-weight:600;font-size:12.5px}
+.comof{width:100%;border-collapse:collapse;background:#fffaf0;border:2.5px solid var(--ln)}
+.comof th,.comof td{padding:14px 18px;text-align:left;vertical-align:top;border-top:2px solid var(--ln);font-size:16.5px;line-height:1.4}
+.comof tr:first-child th,.comof tr:first-child td{border-top:0}
+.comof th{width:210px;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.15;color:var(--navy);background:var(--sky)}
+.monta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:34px;align-items:start;padding:30px 28px;background:var(--navy);color:var(--cream);border-radius:12px}
+.monta h2{color:var(--sun)}.monta .passo{margin:0 0 12px}.monta a{color:var(--sun)}
+.monta form{padding:20px;background:#fffaf0;color:var(--navy);border-radius:10px}
+.monta fieldset{margin:0 0 18px;padding:0;border:0;min-width:0}
+.monta legend,.monta .rot{display:block;margin:0 0 8px;padding:0;font-family:var(--display);font-size:20px;line-height:1.1;color:var(--navy)}
+.ops{margin:0 -8px -8px 0}.ops label{position:relative;display:inline-block;margin:0 8px 8px 0;cursor:pointer}
+.ops input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ops span{display:block;padding:11px 14px;background:#fff;border:2px solid var(--navy);border-radius:8px;font-weight:600;font-size:15px;line-height:1.2}
+.ops input:checked+span{background:var(--leaf);box-shadow:0 0 0 1px var(--navy)}.ops input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.monta input[type=text]{display:block;width:100%;box-sizing:border-box;margin:0 0 16px;padding:12px;font:inherit;font-size:16px;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:8px}
+.monta input[type=text]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.monta .nota{margin:12px 0 0;font-size:14px;color:var(--soft)}
+.ganhos{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.ganhos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.abre,.monta{grid-template-columns:minmax(0,1fr)}.momentos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.momentos{grid-template-columns:minmax(0,1fr)}.monta{padding:24px 16px}.comof th,.comof td{display:block;width:auto}.comof td{border-top:0}}
+</style>
+</head>
+<body class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="f1" viewBox="0 0 100 100"><g stroke="#6b3a1e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#8fcf9f" d="M24 30C8 33 3 62 14 78C23 74 29 58 31 42Z"/><path fill="#8fcf9f" d="M76 30C92 33 97 62 86 78C77 74 71 58 69 42Z"/>
+      <path fill="#c9ecc7" d="M27 30C36 18 64 18 73 30C84 46 82 72 69 82C58 90 42 90 31 82C18 72 16 46 27 30Z"/>
+      <path fill="none" d="M33 44L45 48M67 44L55 48"/><circle cx="41" cy="55" r="3" fill="#6b3a1e" stroke="none"/><circle cx="59" cy="55" r="3" fill="#6b3a1e" stroke="none"/><path fill="none" d="M44 70Q50 74 56 70"/></g></symbol>
+    <symbol id="f2" viewBox="0 0 100 100"><g stroke="#6b3a1e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#e66d9f" d="M22 30C10 16 3 36 11 50C18 48 22 42 25 36Z"/><path fill="#e66d9f" d="M78 30C90 16 97 36 89 50C82 48 78 42 75 36Z"/>
+      <path fill="#f9b6d3" d="M26 32C32 16 68 16 74 32C90 38 92 64 78 78C66 92 34 92 22 78C8 64 10 38 26 32Z"/>
+      <ellipse cx="39" cy="52" rx="3" ry="4.2" fill="#6b3a1e" stroke="none"/><ellipse cx="61" cy="52" rx="3" ry="4.2" fill="#6b3a1e" stroke="none"/>
+      <ellipse cx="50" cy="69" rx="6.5" ry="7.5" fill="#6b3a1e"/><ellipse cx="50" cy="72" rx="3.6" ry="3" fill="#f27a7a" stroke="none"/>
+      <circle cx="30" cy="63" r="4" fill="#f27a7a" stroke="none" opacity=".6"/><circle cx="70" cy="63" r="4" fill="#f27a7a" stroke="none" opacity=".6"/></g></symbol>
+    <symbol id="f3" viewBox="0 0 100 100"><g stroke="#6b3a1e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#55bfb4" d="M27 30C9 34 6 70 19 86C28 80 31 58 33 42Z"/><path fill="#55bfb4" d="M73 30C91 34 94 70 81 86C72 80 69 58 67 42Z"/>
+      <path fill="#b4efe8" d="M28 30C36 19 64 19 72 30C82 46 80 70 68 80C58 88 42 88 32 80C20 70 18 46 28 30Z"/>
+      <path fill="none" d="M35 53Q40 47 45 53M55 53Q60 47 65 53"/><path fill="none" d="M40 66Q50 77 60 66"/>
+      <circle cx="31" cy="62" r="3.6" fill="#f5a3b4" stroke="none" opacity=".7"/><circle cx="69" cy="62" r="3.6" fill="#f5a3b4" stroke="none" opacity=".7"/></g></symbol>
+
+    <symbol id="i1" viewBox="0 0 100 80"><g stroke="#d24f3a" stroke-width="2.2" stroke-linejoin="round"><polygon fill="#e9dcc0" points="50,52 92,30 92,44 50,66"/><polygon fill="#fffaf0" points="8,30 50,52 50,66 8,44"/><polygon fill="#f7ecd6" points="50,8 92,30 50,52 8,30"/><polygon fill="#14214a" points="50,17 79,31 50,45 21,31"/><polygon fill="#f2922e" stroke="none" points="42,26 58,31 44,38"/></g></symbol>
+    <symbol id="i2" viewBox="0 0 100 80"><g stroke="#d24f3a" stroke-width="2.2" stroke-linejoin="round"><polygon fill="#7bbfd6" points="50,52 92,30 92,44 50,66"/><polygon fill="#fffaf0" points="8,30 50,52 50,66 8,44"/><polygon fill="#cdeaf2" points="50,8 92,30 50,52 8,30"/><polygon fill="#fffaf0" points="30,27 36,24 40,27 46,24 52,27 46,30 52,33 46,36 40,33 34,36 28,33 34,30"/><ellipse cx="66" cy="28" rx="6" ry="3.4" fill="#f2922e"/><ellipse cx="76" cy="33" rx="6" ry="3.4" fill="#2f86b0"/></g></symbol>
+    <symbol id="i3" viewBox="0 0 100 80"><g stroke="#d24f3a" stroke-width="2.2" stroke-linejoin="round"><polygon fill="#5fa86a" points="50,52 92,30 92,44 50,66"/><polygon fill="#e9f5d8" points="8,30 50,52 50,66 8,44"/><polygon fill="#8fd35c" points="50,8 92,30 50,52 8,30"/><polygon fill="#14214a" points="50,20 70,30 50,40 30,30"/><g fill="#fbdf4b" stroke-width="1.4"><polygon points="20,31 25,28 29,30 24,33"/><polygon points="26,34 31,31 35,33 30,36"/><polygon points="68,36 73,33 77,35 72,38"/><polygon points="74,32 79,29 83,31 78,34"/></g></g></symbol>
+    <symbol id="cf-bolt" viewBox="0 0 24 32"><polygon points="14,1 2,18 11,18 8,31 22,12 13,12" fill="#fbdf4b" stroke="#d24f3a" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="cf-cube" viewBox="0 0 30 34"><g stroke="#d24f3a" stroke-width="1.8" stroke-linejoin="round"><polygon points="15,2 28,9 15,16 2,9" fill="#f7ecd6"/><polygon points="2,9 15,16 15,32 2,25" fill="#fffaf0"/><polygon points="15,16 28,9 28,25 15,32" fill="#ead9b5"/></g></symbol>
+    <symbol id="cf-tri" viewBox="0 0 30 30"><polygon points="4,24 27,16 13,2" fill="#a6d8e6" stroke="#d24f3a" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="cf-note" viewBox="0 0 26 32"><path d="M9 5L21 2V21" fill="none" stroke="#14214a" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="6.5" cy="25" rx="5.5" ry="4" fill="#14214a"/><ellipse cx="18.5" cy="22" rx="5.5" ry="4" fill="#14214a"/></symbol>
+    <symbol id="cf-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#f2922e" stroke-width="4"/><circle cx="12" cy="12" r="10.5" fill="none" stroke="#d24f3a" stroke-width="1.2"/></symbol>
+    <symbol id="cloud" viewBox="0 0 120 70"><g stroke="#d24f3a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#e6f4f8" d="M24 62C6 62 2 40 20 36C18 16 42 10 52 26C60 6 94 10 92 34C112 30 120 56 100 62Z"/><path fill="none" d="M30 50C36 44 44 44 48 48M66 40C72 34 80 36 82 42"/></g></symbol>
+  </defs>
+</svg>
+<main class="desk">
+<div class="bg" aria-hidden="true">
+<i class="blob" style="left:-3%;top:22%;width:380px;height:380px"></i>
+<i class="blob" style="left:66%;top:18%;width:300px;height:300px"></i>
+<i class="blob" style="left:-6%;top:66%;width:260px;height:260px"></i>
+<i class="blob" style="left:78%;top:52%;width:360px;height:360px"></i>
+<i class="blob" style="left:30%;top:2%;width:200px;height:200px"></i>
+<svg class="cf" style="left:4%;top:20%;width:26px;height:35px;transform:rotate(25deg)"><use href="#cf-bolt"/></svg>
+
+<svg class="cf" style="left:7%;top:41%;width:26px;height:26px;transform:rotate(-19deg)"><use href="#cf-tri"/></svg>
+
+<svg class="cf" style="left:3%;top:70%;width:22px;height:22px;transform:rotate(-24deg)"><use href="#cf-ring"/></svg>
+
+
+
+
+
+
+
+
+
+
+<svg class="cf" style="left:94%;top:35%;width:26px;height:35px;transform:rotate(-10deg)"><use href="#cf-bolt"/></svg>
+<svg class="cf" style="left:90%;top:48%;width:33px;height:37px;transform:rotate(7deg)"><use href="#cf-cube"/></svg>
+<svg class="cf" style="left:95%;top:62%;width:26px;height:26px;transform:rotate(3deg)"><use href="#cf-tri"/></svg>
+
+
+
+
+
+
+<svg class="cf" style="left:92%;top:13%;width:25px;height:25px;transform:rotate(-10deg)"><use href="#cf-ring"/></svg>
+<svg class="cf" style="left:2%;top:48%;width:20px;height:27px;transform:rotate(2deg)"><use href="#cf-bolt"/></svg>
+<svg class="cf" style="left:97%;top:22%;width:29px;height:33px;transform:rotate(-29deg)"><use href="#cf-cube"/></svg>
+
+
+<svg class="cf" style="left:8%;top:12%;width:19px;height:19px;transform:rotate(24deg)"><use href="#cf-ring"/></svg>
+
+<i class="dt" style="left:4%;top:15%;width:8px;height:8px;background:#f6a9b8"></i>
+
+
+
+
+
+
+<i class="dt" style="left:92%;top:27%;width:6px;height:6px;background:#8fd35c"></i>
+
+
+
+<i class="dt" style="left:95%;top:31%;width:12px;height:12px;background:#a6d8e6"></i>
+
+
+<i class="dt" style="left:2%;top:49%;width:10px;height:10px;background:#f2922e"></i>
+<i class="dt" style="left:4%;top:41%;width:8px;height:8px;background:#fbdf4b"></i>
+
+
+
+
+
+
+
+
+
+</div>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="./">Ateliê MAKER<small>Pelotas · RS</small></a>
+    <div class="links"><a href="./">Início</a><a href="o-atelie.html">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html" aria-current="page">Escolas</a><a href="projetos.html">Projetos</a><a href="faca-em-casa.html">Faça em casa</a><a href="jogos.html">Jogos</a><a href="quem-somos.html">Quem somos</a><a href="contato.html">Contato</a></div>
+  </nav>
+  <div class="abre">
+    <header class="hero">
+      <p class="kick">Para direção e coordenação</p>
+      <h1>Leve o ateliê para a sua <mark>escola.</mark></h1>
+      <p class="lede">Atividades extraclasse de arte, tecnologia e cultura maker, do 1º ano ao Ensino Médio. As turmas começam em março de 2027.</p>
+      <div class="btnrow"><a class="cta" href="#turma">Montar a primeira turma</a><a class="cta cream" href="#funciona">Como funciona</a></div>
+    </header>
+    <a class="card mostra slab" href="jogo/"><img src="jogo/capa-circuitos.jpg" width="720" height="480" alt="Jogo de circuitos com a lâmpada da logo do Ateliê MAKER acesa"><span><b>Ligue o LED</b> é um dos jogos que criamos para ensinar eletrônica. Experimente com a sua equipe.</span></a>
+  </div>
+  <section class="sec" id="ganha">
+    <h2>O que a escola ganha</h2>
+    <div class="cards ganhos">
+      <article class="card y slab"><h3>Alunos mais autônomos</h3><p>Eles tomam decisões, persistem e explicam o próprio trabalho.</p></article>
+      <article class="card p slab"><h3>Disciplinas que se encontram</h3><p>Arte, ciência, matemática e tecnologia entram no mesmo projeto.</p></article>
+      <article class="card t slab"><h3>Trabalhos para mostrar</h3><p>Os projetos podem ir para feiras, mostras e encontros com as famílias.</p></article>
+      <article class="card b slab"><h3>Uma atividade que continua</h3><p>Os quatro níveis acompanham o aluno do 1º ano ao Ensino Médio.</p></article>
+    </div>
+  </section>
+  <section class="sec" id="aula">
+    <h2>Cada aula tem quatro momentos</h2>
+    <ol class="momentos">
+      <li><b class="no" aria-hidden="true">1</b><h3>Técnica</h3><p>O professor ensina uma tecnologia ou ferramenta.</p></li>
+      <li><b class="no" aria-hidden="true">2</b><h3>Problema</h3><p>Da conversa em grupo sai um desafio, no nível da turma.</p></li>
+      <li><b class="no" aria-hidden="true">3</b><h3>Resultado</h3><p>O aluno decide o caminho, constrói e apresenta o que fez.</p></li>
+      <li><b class="no" aria-hidden="true">4</b><h3>Reflexão</h3><p>O grupo conversa sobre as escolhas e o que mudaria.</p></li>
+    </ol>
+    <div class="frase"><strong>“Este é o meu resultado.”</strong><p>É assim que o aluno chega ao fim da aula. O critério é combinado antes: no desafio técnico, ele confere medida e escala; no expressivo, defende as escolhas que fez. A coordenação acompanha pelo que ele produz e pelo modo como explica.</p></div>
+  </section>
+  <section class="sec" id="modalidades">
+    <h2>Três modalidades para escolher</h2>
+    <div class="cards c3">
+      <article class="card y slab"><h3>Mão na Massa</h3><p class="publico">1º ano ao Ensino Médio</p><p>Desenhar, recortar, aparafusar, lixar e ligar pequenos circuitos. Do papelão ao LED.</p></article>
+      <article class="card t slab"><h3>Arduino e esculturas interativas</h3><p class="publico">6º ano ao Ensino Médio</p><p>Programar sensores, luzes, motores e sons em objetos que reagem ao toque e ao movimento.</p></article>
+      <article class="card p slab"><h3>Serigrafia e gravura</h3><p class="publico">Todas as séries</p><p>Criar matrizes, preparar telas e imprimir as próprias imagens em papel e tecido.</p></article>
+    </div>
+    <h3 class="sub">Os níveis do Mão na Massa</h3>
+    <div class="cards c4">
+      <article class="card levels"><span class="nv"><i class="lamp" style="background:#e5483b"></i>Nível 1</span><h3>Luz Vermelha</h3><p>1º ao 4º ano</p></article>
+      <article class="card levels"><span class="nv"><i class="lamp" style="background:#4cb866"></i>Nível 2</span><h3>Luz Verde</h3><p>5º ao 7º ano</p></article>
+      <article class="card levels"><span class="nv"><i class="lamp" style="background:#2f86b0"></i>Nível 3</span><h3>Luz Azul</h3><p>8º e 9º ano</p></article>
+      <article class="card levels"><span class="nv"><i class="lamp" style="background:#fff"></i>Nível 4</span><h3>Luz Branca</h3><p>Ensino Médio</p></article>
+    </div>
+  </section>
+  <section class="sec" id="funciona">
+    <h2>Como funciona na sua escola</h2>
+    <table class="comof">
+      <tr><th scope="row">Formato</th><td>Atividade extraclasse, integrada ao calendário da escola.</td></tr>
+      <tr><th scope="row">Frequência</th><td>Uma aula de 50 minutos por semana em cada turma, com planejamento anual em quatro bimestres.</td></tr>
+      <tr><th scope="row">Materiais</th><td>Cada aluno recebe uma lista de materiais e ferramentas básicas do curso, e leva para casa o que constrói.</td></tr>
+      <tr><th scope="row">A escola oferece</th><td>Sala com mesas e tomadas, e divulgação para as famílias.</td></tr>
+      <tr><th scope="row">Para começar</th><td>Uma aula demonstrativa apresenta a atividade às famílias.</td></tr>
+      <tr><th scope="row">Investimento</th><td>Enviamos a proposta com o valor por aluno, conforme a modalidade e as turmas.</td></tr>
+    </table>
+  </section>
+  <section class="sec" id="quem">
+    <h2>Quem conduz</h2>
+    <div class="prose"><p class="big">Dr. André Barbachan e a equipe do Ateliê MAKER</p><p>André é artista visual, músico, pesquisador e professor. É doutor em Artes Visuais pela UFRGS, mestre e bacharel pela UFPel, e tem obra no acervo do Museu de Arte Contemporânea do Rio Grande do Sul (MACRS). Dá aulas de arte e cultura maker na Escola Santa Mônica, em Pelotas.</p><p>O ateliê reúne artistas, professores e engenheiros. Além das aulas, criamos objetos interativos para feiras e salas de aula e capacitamos educadores.</p></div>
+  </section>
+  <section class="sec monta" id="turma">
+    <div>
+      <h2>Vamos abrir a primeira turma?</h2>
+      <p class="passo">Marque o que interessa à escola. O botão abre o WhatsApp com a mensagem pronta, e você confere antes de enviar.</p>
+      <p class="passo">Depois combinamos dia, horário, sala e a data da aula demonstrativa.</p>
+      <p class="passo">Prefere e-mail? Escreva para <a href="mailto:ateliemkr@gmail.com?subject=Proposta%20para%20escola">ateliemkr@gmail.com</a>.</p>
+    </div>
+    <form id="fEscola">
+      <fieldset><legend>Modalidades</legend><div class="ops">
+        <label><input type="checkbox" name="mod" value="Mão na Massa"><span>Mão na Massa</span></label><label><input type="checkbox" name="mod" value="Arduino e esculturas interativas"><span>Arduino</span></label><label><input type="checkbox" name="mod" value="Serigrafia e gravura"><span>Serigrafia e gravura</span></label></div></fieldset>
+      <fieldset><legend>Séries</legend><div class="ops">
+        <label><input type="checkbox" name="ser" value="1º ao 4º ano"><span>1º ao 4º ano</span></label><label><input type="checkbox" name="ser" value="5º ao 7º ano"><span>5º ao 7º ano</span></label><label><input type="checkbox" name="ser" value="8º e 9º ano"><span>8º e 9º ano</span></label><label><input type="checkbox" name="ser" value="Ensino Médio"><span>Ensino Médio</span></label></div></fieldset>
+      <label class="rot" for="eEsc">Escola e cidade</label><input type="text" id="eEsc" autocomplete="organization">
+      <label class="rot" for="eNome">Seu nome e função</label><input type="text" id="eNome" autocomplete="name">
+      <button class="cta" type="submit">Pedir proposta no WhatsApp</button>
+      <p class="nota" id="eMsg" aria-live="polite">Nada fica guardado no site.</p>
+    </form>
+  </section>
+  <p class="foot">© 2026 Ateliê MAKER · Pelotas / RS / Brasil · Materializamos o imaginário</p>
+</main>
+<script>
+(function () {
+  var f = document.getElementById('fEscola');
+  function marcados(n) { var a = f.querySelectorAll('input[name="' + n + '"]:checked'), r = [], i; for (i = 0; i < a.length; i++) r.push(a[i].value); return r.join(', '); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var esc = document.getElementById('eEsc').value.trim(), nome = document.getElementById('eNome').value.trim(), m = marcados('mod'), s = marcados('ser');
+    var t = 'Olá! Quero receber uma proposta do Ateliê MAKER para a nossa escola.' + (esc ? '\nEscola: ' + esc : '') + (nome ? '\nContato: ' + nome : '') + (m ? '\nModalidades: ' + m : '') + (s ? '\nSéries: ' + s : '');
+    var u = 'https://wa.me/5553981183795?text=' + encodeURIComponent(t);
+    document.getElementById('eMsg').innerHTML = 'Se o WhatsApp não abrir, <a style="color:#14214a" href="' + u + '" target="_blank" rel="noopener">toque aqui</a>.';
+    window.open(u, '_blank');
+  });
+})();
+</script>
+</body>
+</html>
