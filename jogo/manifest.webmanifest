@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Ligue o LED — jogo do Ateliê MAKER",
   "short_name": "Ligue o LED",
-  "description": "Ligue os três níveis de circuito até a lâmpada da logo do Ateliê MAKER acender. Funciona sem internet.",
+  "description": "20 fases de circuitos até a lâmpada da logo do Ateliê MAKER acender. Funciona sem internet.",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

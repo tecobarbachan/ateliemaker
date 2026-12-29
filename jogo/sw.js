@@ -1,11 +1,12 @@
-/* Service worker do app "Ligue o LED" (jogo do Ateliê MAKER).
+/* Service worker do jogo "Ligue o LED" (Ateliê MAKER).
    Guarda o jogo no aparelho para funcionar sem internet.
-   Ao publicar mudanças no site, aumente o número da VERSAO para os aparelhos baixarem a nova versão. */
-var VERSAO = 'jogo-ligue-o-led-v1';
+   Ao publicar mudanças, aumente o número da VERSAO. Só apaga as cópias antigas deste jogo. */
+var PREFIXO = 'jogo-ligue-o-led-', VERSAO = PREFIXO + 'v2';
 var ARQUIVOS = [
   './',
   'index.html',
   'jogo.js',
+  'circuitos.js',
   'manifest.webmanifest',
   '../compat-inicio.css',
   '../fonts/fonts.css',
@@ -31,7 +32,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (nomes) {
-      return Promise.all(nomes.map(function (n) { if (n !== VERSAO) return caches.delete(n); }));
+      return Promise.all(nomes.map(function (n) { if (n.indexOf(PREFIXO) === 0 && n !== VERSAO) return caches.delete(n); }));
     }).then(function () { return self.clients.claim(); })
   );
 });

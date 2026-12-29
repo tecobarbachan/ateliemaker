@@ -1,4 +1,4 @@
-/* jogo.js — app do jogo "Ligue o LED".
+/* jogo.js — parte comum dos apps dos jogos (cada página define window.APP com nome, ícone e arquivo).
    1. Guarda o jogo no aparelho (service worker) para funcionar sem internet.
    2. Mostra o botão "Instalar o jogo" com o passo certo para cada aparelho.
    3. Faz o jogo de circuitos responder ao toque em iPhones e iPads antigos (iOS 12),
@@ -6,6 +6,7 @@
    Escrito em JavaScript antigo (ES5) de propósito, para rodar em aparelhos antigos. */
 (function () {
   'use strict';
+  var APP = window.APP || { nome: 'Ligue o LED', icone: '../icons/apple-touch-icon.png', arquivo: '../baixar/ligue-o-led.html' };
   var doc = document, html = doc.documentElement;
   var ua = navigator.userAgent || '';
   var ehIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -36,7 +37,7 @@
   }
 
   function montarCaixa() {
-    if (instalado || doc.getElementById('appbox')) return;
+    if (instalado || window.AVULSO || doc.getElementById('appbox')) return;
     var foot = doc.querySelector('.foot');
     if (!foot) return;
     var css = doc.createElement('style');
@@ -53,8 +54,8 @@
     var box = doc.createElement('div');
     box.className = 'appbox'; box.id = 'appbox';
     box.innerHTML =
-      '<img src="../icons/apple-touch-icon.png" alt="">' +
-      '<div class="txt"><h3>Instale o jogo</h3><p>Coloque o Ligue o LED na tela do celular, tablet ou computador e jogue mesmo sem internet.</p></div>' +
+      '<img src="' + APP.icone + '" alt="">' +
+      '<div class="txt"><h3>Jogue sem internet</h3><p>Instale o ' + APP.nome + ' no celular, tablet ou computador.' + (ehIOS || ehAndroid ? '' : ' Se preferir, <a href="' + APP.arquivo + '" download>baixe o jogo num arquivo só</a>.') + '</p></div>' +
       '<button type="button" class="cta" id="appbtn">Instalar o jogo</button>' +
       '<div class="passos" id="apppassos" hidden></div>';
     foot.parentNode.insertBefore(box, foot);
