@@ -18,29 +18,6 @@
 <script src="app.js" defer></script>
 
 <style>
-.abre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
-.page .abre .hero{max-width:none;margin:0}
-.mostra{display:block;overflow:hidden;padding:0;text-decoration:none;color:var(--navy)}
-.mostra img{display:block;width:100%;height:auto;border-bottom:2.5px solid var(--ln)}
-.mostra span{display:block;padding:12px 16px 14px;font-size:15px;line-height:1.4}
-.mostra:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.momentos{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 24px}
-.momentos li{position:relative;padding:24px 16px 16px;background:#fffaf0;border:2.5px solid var(--ln);border-radius:8px}
-.momentos b.no{position:absolute;left:-10px;top:-16px;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--sun);font-family:var(--display);font-weight:400;font-size:21px;line-height:39px;text-align:center}
-.momentos h3{font-size:23px;margin:0 0 6px;line-height:1.1}.momentos p{margin:0;font-size:15.5px}
-.frase{margin:34px 0 0;padding:22px 26px;background:var(--sun);border:2.5px solid var(--ln);border-radius:10px;color:var(--navy)}
-.frase strong{display:block;font-family:var(--display);font-weight:400;font-size:30px;font-size:clamp(26px,3.8vw,42px);line-height:1.05;margin-bottom:8px}
-.frase p{margin:0;max-width:66ch}
-.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.fotos figure{margin:0;background:#fffaf0;border:2.5px solid var(--ln);border-radius:8px;overflow:hidden}
-.fotos img{display:block;width:100%;height:auto;border-bottom:2.5px solid var(--ln)}
-.fotos figcaption{padding:10px 14px 12px;font-family:var(--display);font-size:19px;line-height:1.1;color:var(--navy)}
-@media (max-width:760px){.fotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fotos figcaption{font-size:17px;padding:9px 10px 11px}}
-.publico{margin:0;font-family:var(--mono);font-weight:600;font-size:12.5px}
-.comof{width:100%;border-collapse:collapse;background:#fffaf0;border:2.5px solid var(--ln)}
-.comof th,.comof td{padding:14px 18px;text-align:left;vertical-align:top;border-top:2px solid var(--ln);font-size:16.5px;line-height:1.4}
-.comof tr:first-child th,.comof tr:first-child td{border-top:0}
-.comof th{width:210px;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.15;color:var(--navy);background:var(--sky)}
 .monta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:34px;align-items:start;padding:30px 28px;background:var(--navy);color:var(--cream);border-radius:12px}
 .monta h2{color:var(--sun)}.monta .passo{margin:0 0 12px}.monta a{color:var(--sun)}
 .monta form{padding:20px;background:#fffaf0;color:var(--navy);border-radius:10px}
@@ -55,9 +32,10 @@
 .monta .nota{margin:12px 0 0;font-size:14px;color:var(--soft)}
 .ganhos{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:640px){.ganhos{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.abre,.monta{grid-template-columns:minmax(0,1fr)}.momentos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.momentos{grid-template-columns:minmax(0,1fr)}.monta{padding:24px 16px}.comof th,.comof td{display:block;width:auto}.comof td{border-top:0}}
+@media (max-width:900px){.monta{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.monta{padding:24px 16px}}
 </style>
+<link rel="stylesheet" href="enxuto.css">
 </head>
 <body class="page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -155,82 +133,36 @@
 </div>
   <nav class="nav" aria-label="Principal">
     <a class="brand" href="./">Ateliê MAKER<small>Pelotas · RS</small></a>
-    <div class="links"><a href="./">Início</a><a href="o-atelie.html">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html" aria-current="page">Escolas</a><a href="projetos.html">Projetos</a><a href="faca-em-casa.html">Faça em casa</a><a href="jogos.html">Jogos</a><a href="quem-somos.html">Quem somos</a><a href="contato.html">Contato</a></div>
+    <div class="links"><a href="o-atelie.html">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html" aria-current="page">Escolas</a><a href="projetos.html">Projetos</a><a href="jogos.html">Jogos</a><a href="contato.html">Contato</a></div>
   </nav>
-  <div class="abre">
+  <div class="duo">
     <header class="hero">
-      <p class="kick">Para direção e coordenação</p>
       <h1>Leve o ateliê para a sua <mark>escola.</mark></h1>
       <p class="lede">Atividades extraclasse de arte, tecnologia e cultura maker, do 1º ano ao Ensino Médio. As turmas começam em março de 2027.</p>
-      <div class="btnrow"><a class="cta" href="#turma">Montar a primeira turma</a><a class="cta cream" href="#funciona">Como funciona</a></div>
+      <div class="btnrow"><a class="cta" href="#turma">Pedir uma proposta</a></div>
     </header>
-    <a class="card mostra slab" href="jogo/"><img src="jogo/capa-circuitos.jpg" width="720" height="480" alt="Jogo de circuitos com a lâmpada da logo do Ateliê MAKER acesa"><span><b>Ligue o LED</b> é um dos jogos que criamos para ensinar eletrônica. Experimente com a sua equipe.</span></a>
+    <img class="foto" src="fotos/arduino.jpg" width="530" height="530" alt="Mãos ligando um Arduino a uma placa com dois LEDs, um deles aceso em azul">
   </div>
   <section class="sec" id="ganha">
     <h2>O que a escola ganha</h2>
-    <div class="cards ganhos">
-      <article class="card y slab"><h3>Alunos mais autônomos</h3><p>Eles tomam decisões, persistem e explicam o próprio trabalho.</p></article>
-      <article class="card p slab"><h3>Disciplinas que se encontram</h3><p>Arte, ciência, matemática e tecnologia entram no mesmo projeto.</p></article>
-      <article class="card t slab"><h3>Trabalhos para mostrar</h3><p>Os projetos podem ir para feiras, mostras e encontros com as famílias.</p></article>
-      <article class="card b slab"><h3>Uma atividade que continua</h3><p>Os quatro níveis acompanham o aluno do 1º ano ao Ensino Médio.</p></article>
-    </div>
-  </section>
-  <section class="sec" id="aula">
-    <h2>Cada aula tem quatro momentos</h2>
-    <ol class="momentos">
-      <li><b class="no" aria-hidden="true">1</b><h3>Técnica</h3><p>O professor ensina uma tecnologia ou ferramenta.</p></li>
-      <li><b class="no" aria-hidden="true">2</b><h3>Problema</h3><p>Da conversa em grupo sai um desafio, no nível da turma.</p></li>
-      <li><b class="no" aria-hidden="true">3</b><h3>Resultado</h3><p>O aluno decide o caminho, constrói e apresenta o que fez.</p></li>
-      <li><b class="no" aria-hidden="true">4</b><h3>Reflexão</h3><p>O grupo conversa sobre as escolhas e o que mudaria.</p></li>
-    </ol>
-    <div class="frase"><strong>“Este é o meu resultado.”</strong><p>É assim que o aluno chega ao fim da aula. O critério é combinado antes: no desafio técnico, ele confere medida e escala; no expressivo, defende as escolhas que fez. A coordenação acompanha pelo que ele produz e pelo modo como explica.</p></div>
-  </section>
-  <section class="sec" id="modalidades">
-    <h2>Três modalidades para escolher</h2>
-    <div class="cards c3">
-      <article class="card y slab"><h3>Mão na Massa</h3><p class="publico">1º ano ao Ensino Médio</p><p>Desenhar, recortar, aparafusar, lixar e ligar pequenos circuitos. Do papelão ao LED.</p></article>
-      <article class="card t slab"><h3>Arduino e esculturas interativas</h3><p class="publico">6º ano ao Ensino Médio</p><p>Programar sensores, luzes, motores e sons em objetos que reagem ao toque e ao movimento.</p></article>
-      <article class="card p slab"><h3>Serigrafia e gravura</h3><p class="publico">Todas as séries</p><p>Criar matrizes, preparar telas e imprimir as próprias imagens em papel e tecido.</p></article>
-    </div>
-    <h3 class="sub">Os níveis do Mão na Massa</h3>
-    <div class="cards c4">
-      <article class="card levels"><span class="nv"><i class="lamp" style="background:#e5483b"></i>Nível 1</span><h3>Luz Vermelha</h3><p>1º ao 4º ano</p></article>
-      <article class="card levels"><span class="nv"><i class="lamp" style="background:#4cb866"></i>Nível 2</span><h3>Luz Verde</h3><p>5º ao 7º ano</p></article>
-      <article class="card levels"><span class="nv"><i class="lamp" style="background:#2f86b0"></i>Nível 3</span><h3>Luz Azul</h3><p>8º e 9º ano</p></article>
-      <article class="card levels"><span class="nv"><i class="lamp" style="background:#fff"></i>Nível 4</span><h3>Luz Branca</h3><p>Ensino Médio</p></article>
-    </div>
-  </section>
-  <section class="sec" id="trabalhos">
-    <h2>Do ateliê</h2>
-    <div class="fotos">
-      <figure><img src="fotos/papelao.jpg" width="530" height="530" loading="lazy" alt="Cabeça de papelão com olhos grandes e uma bola vermelha sobre uma caixa com a logo do ateliê"><figcaption>Personagem de papelão</figcaption></figure>
-      <figure><img src="fotos/arduino.jpg" width="530" height="530" loading="lazy" alt="Mãos ligando fios de um Arduino a uma placa com dois LEDs, um deles aceso em azul"><figcaption>LED aceso com Arduino</figcaption></figure>
-      <figure><img src="fotos/luz.jpg" width="530" height="530" loading="lazy" alt="Fita de LED colorida acesa no chão, ligada a um circuito"><figcaption>Desenho com fita de LED</figcaption></figure>
-      <figure><img src="fotos/desenho.jpg" width="530" height="530" loading="lazy" alt="Desenho de uma flor amarela e azul raspado sobre fundo preto, ao lado de um palito"><figcaption>Desenho raspado</figcaption></figure>
-    </div>
-    <p style="margin-top:18px">Veja mais no Instagram: <a href="https://www.instagram.com/ateliemaker/" style="color:var(--navy);font-weight:700">@ateliemaker</a></p>
+    <div class="texto"><p>Alunos mais autônomos, que explicam o que fizeram e por quê. Arte, ciência e tecnologia no mesmo projeto. E trabalhos para mostrar às famílias em feiras e mostras.</p><p>A escola escolhe entre três modalidades: <a href="cursos.html">Mão na Massa, Arduino ou serigrafia</a>.</p></div>
   </section>
   <section class="sec" id="funciona">
-    <h2>Como funciona na sua escola</h2>
-    <table class="comof">
-      <tr><th scope="row">Formato</th><td>Atividade extraclasse, integrada ao calendário da escola.</td></tr>
-      <tr><th scope="row">Frequência</th><td>Uma aula de 50 minutos por semana em cada turma, com planejamento anual em quatro bimestres.</td></tr>
-      <tr><th scope="row">Materiais</th><td>Cada aluno recebe uma lista de materiais e ferramentas básicas do curso, e leva para casa o que constrói.</td></tr>
-      <tr><th scope="row">A escola oferece</th><td>Sala com mesas e tomadas, e divulgação para as famílias.</td></tr>
-      <tr><th scope="row">Para começar</th><td>Uma aula demonstrativa apresenta a atividade às famílias.</td></tr>
-      <tr><th scope="row">Investimento</th><td>Enviamos a proposta com o valor por aluno, conforme a modalidade e as turmas.</td></tr>
-    </table>
-  </section>
-  <section class="sec" id="quem">
-    <h2>Quem conduz</h2>
-    <div class="prose"><p class="big">Dr. André Barbachan e a equipe do Ateliê MAKER</p><p>André é artista visual, músico, pesquisador e professor. É doutor em Artes Visuais pela UFRGS, mestre e bacharel pela UFPel, e tem obra no acervo do Museu de Arte Contemporânea do Rio Grande do Sul (MACRS).</p><p>O ateliê reúne artistas, professores e engenheiros. Além das aulas, criamos objetos interativos para feiras e salas de aula e capacitamos educadores.</p></div>
+    <h2>Como funciona</h2>
+    <ul class="linhas">
+      <li><h3>A aula</h3><div><p>O professor ensina uma técnica, a turma recebe um desafio, cada aluno constrói e apresenta o seu resultado.</p></div></li>
+      <li><h3>Frequência</h3><div><p>Uma aula de 50 minutos por semana em cada turma.</p></div></li>
+      <li><h3>Materiais</h3><div><p>Cada aluno recebe uma lista com os materiais e as ferramentas básicas do curso.</p></div></li>
+      <li><h3>A escola oferece</h3><div><p>Sala com mesas e tomadas, e divulgação para as famílias.</p></div></li>
+      <li><h3>Para começar</h3><div><p>Uma aula demonstrativa para as famílias.</p></div></li>
+      <li><h3>Valor</h3><div><p>Por aluno, conforme a modalidade e as turmas. Enviamos na proposta.</p></div></li>
+    </ul>
   </section>
   <section class="sec monta" id="turma">
     <div>
-      <h2>Vamos abrir a primeira turma?</h2>
+      <h2>Peça uma proposta</h2>
       <p class="passo">Marque o que interessa à escola. O botão abre o WhatsApp com a mensagem pronta, e você confere antes de enviar.</p>
-      <p class="passo">Depois combinamos dia, horário, sala e a data da aula demonstrativa.</p>
-      <p class="passo">Prefere e-mail? Escreva para <a href="mailto:ateliemkr@gmail.com?subject=Proposta%20para%20escola">ateliemkr@gmail.com</a>.</p>
+            <p class="passo">Prefere e-mail? Escreva para <a href="mailto:ateliemkr@gmail.com?subject=Proposta%20para%20escola">ateliemkr@gmail.com</a>.</p>
     </div>
     <form id="fEscola">
       <fieldset><legend>Modalidades</legend><div class="ops">
@@ -243,7 +175,10 @@
       <p class="nota" id="eMsg" aria-live="polite">Nada fica guardado no site.</p>
     </form>
   </section>
-  <p class="foot">© 2026 Ateliê MAKER · Pelotas / RS / Brasil · Materializamos o imaginário</p>
+  <footer class="rodape">
+    <p>Ateliê MAKER · Pelotas, RS</p>
+    <div><a href="https://wa.me/5553981183795?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20MAKER%20e%20gostaria%20de%20conversar.">WhatsApp</a><a href="https://www.instagram.com/ateliemaker/">Instagram</a><a href="mailto:ateliemkr@gmail.com">ateliemkr@gmail.com</a></div>
+  </footer>
 </main>
 <script>
 (function () {

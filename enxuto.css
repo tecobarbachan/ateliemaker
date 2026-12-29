@@ -1,0 +1,48 @@
+/* enxuto.css: versão simples do site. Menos enfeites, texto em linhas no lugar de quadros.
+   Carregado depois de site.css e compat.css. */
+.cf,.dt,.vert,.ticket{display:none!important}
+.blob{display:none}
+.nav{margin-bottom:44px}
+.sec{margin-top:64px}
+.page .hero{max-width:760px}
+.page .hero h1{margin-bottom:16px}
+.page .hero .lede{max-width:56ch;font-size:19px;line-height:1.5}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.duo .foto{display:block;width:100%;height:auto;border:2.5px solid var(--ln);border-radius:12px}
+.linhas{margin:18px 0 0;padding:0;list-style:none;border-bottom:2px solid var(--ln)}
+.linhas>li{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:6px 32px;padding:18px 0;border-top:2px solid var(--ln);font-size:17px;line-height:1.5}
+.linhas h3{margin:0;font-size:24px;line-height:1.12;color:var(--navy)}
+.linhas .pub{font-weight:700}
+.linhas p{margin:0;max-width:60ch}
+.linhas p+p{margin-top:8px}
+.linhas .pub{font-weight:700}
+.linhas a{color:var(--navy);font-weight:700;text-underline-offset:4px}
+.niveis{margin:10px 0 0;padding:0;list-style:none}
+.niveis li{margin:0 0 4px}
+.texto{max-width:62ch;font-size:17px;line-height:1.55}
+.texto p{margin:0 0 12px}
+.texto a,.mais a{color:var(--navy);font-weight:700;text-underline-offset:4px}
+.sec>.mais,.mais{margin:24px 0 0;font-size:17px}
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+.album figure{margin:0}
+.album img{display:block;width:100%;height:auto;border-radius:10px}
+.album figcaption{margin-top:8px;font-size:16px}
+.rodape{margin-top:76px;padding-top:22px;border-top:2px solid var(--ln);display:flex;flex-wrap:wrap;justify-content:space-between;font-size:16px;line-height:1.5}
+.rodape p{margin:0 24px 10px 0}
+.rodape a{display:inline-block;margin:0 20px 8px 0;color:var(--navy);font-weight:700;text-underline-offset:4px}
+@media (max-width:760px){
+ .nav{margin-bottom:30px}.sec{margin-top:48px}
+ .duo{grid-template-columns:minmax(0,1fr);gap:26px}
+ .linhas>li{grid-template-columns:minmax(0,1fr);padding:16px 0}
+ .album{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+/* atividades: passo a passo recolhido e sem quadros */
+.fz .card{background:none;border:0;box-shadow:none;padding:0}
+.fz .card.quadro{padding:0}.fz .quadro img,.passos .arte img{mix-blend-mode:multiply}
+.fz .slab h3{font-size:22px}
+.fz .quadro img{border-radius:10px}
+.fz details{margin-top:18px;border-top:2px solid var(--ln);border-bottom:2px solid var(--ln)}
+.fz summary{padding:14px 0;cursor:pointer;font-family:var(--display);font-size:22px;color:var(--navy)}
+.fz summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.fz details .passos{margin:20px 0 26px 12px}
+.fz .passos li.card{padding:14px 8px}

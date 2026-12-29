@@ -22,7 +22,7 @@
 .jogo-c{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .jogo-c>a{display:block}.jogo-c img{display:block;width:100%;height:auto;border-bottom:2.5px solid var(--ln)}
 .jogo-c .t{display:flex;flex-direction:column;flex:1 1 auto;padding:18px 20px 22px}
-.jogo-c .meta{margin:0 0 6px;font-family:var(--mono);font-weight:600;font-size:12.5px}
+.jogo-c.card{background:#fffaf0}.jogo-c .meta{margin:0 0 6px;font-family:var(--mono);font-weight:600;font-size:12.5px}
 .jogo-c h2{font-size:28px;line-height:1.08;margin:0 0 8px}.jogo-c p{margin:0 0 10px}.jogo-c .btnrow{margin-top:auto;padding-top:8px}
 .offline{margin-top:20px;border:2.5px solid var(--ln);border-radius:12px;background:#fff;overflow:hidden}
 .offline details{border-top:2px solid var(--ln)}.offline details:first-child{border-top:0}
@@ -32,6 +32,7 @@
 .baixar{list-style:none;margin:14px 0 0;padding:0}.baixar li{margin:0 0 8px}.baixar a{color:var(--navy);font-weight:700}
 @media (max-width:900px){.jogos{grid-template-columns:minmax(0,1fr);max-width:520px}}
 </style>
+<link rel="stylesheet" href="enxuto.css">
 </head>
 <body class="page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -129,17 +130,20 @@
 </div>
   <nav class="nav" aria-label="Principal">
     <a class="brand" href="./">Ateliê MAKER<small>Pelotas · RS</small></a>
-    <div class="links"><a href="./">Início</a><a href="o-atelie.html">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html">Escolas</a><a href="projetos.html">Projetos</a><a href="faca-em-casa.html">Faça em casa</a><a href="jogos.html" aria-current="page">Jogos</a><a href="quem-somos.html">Quem somos</a><a href="contato.html">Contato</a></div>
+    <div class="links"><a href="o-atelie.html">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html">Escolas</a><a href="projetos.html">Projetos</a><a href="jogos.html" aria-current="page">Jogos</a><a href="contato.html">Contato</a></div>
   </nav>
   <header class="hero">
-    <p class="kick">Jogos do Ateliê MAKER</p>
     <h1>Jogue, erre e <mark>descubra.</mark></h1>
-    <p class="lede">Três jogos para aprender eletrônica, luz e programação. São grátis, não têm anúncios e funcionam sem internet.</p>
+    <p class="lede">Três jogos grátis de eletrônica, luz e programação. Funcionam sem internet.</p>
   </header>
   <section class="jogos" aria-label="Jogos">
-    <article class="card y slab jogo-c"><a href="jogo/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-circuitos.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">20 fases · eletrônica</p><h2>Ligue o LED</h2><p>Puxe os cabos e faça a corrente dar a volta. Tem resistor, motor, campainha, cofre e robô de festa.</p><div class="btnrow"><a class="cta" href="jogo/">Jogar</a><a class="cta cream baixa" href="baixar/ligue-o-led.html" download aria-label="Baixar Ligue o LED">Baixar</a></div></div></article>
-    <article class="card p slab jogo-c"><a href="jogo/luz/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-luz.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">15 fases + modo livre · luz e cor</p><h2>Laboratório da Luz</h2><p>Some luz vermelha, verde e azul até chegar na cor pedida. Amarelo não é o que você pensa.</p><div class="btnrow"><a class="cta" href="jogo/luz/">Jogar</a><a class="cta cream baixa" href="baixar/laboratorio-da-luz.html" download aria-label="Baixar Laboratório da Luz">Baixar</a></div></div></article>
-    <article class="card t slab jogo-c"><a href="jogo/robo/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-robo.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">15 fases · programação</p><h2>Robô Maker</h2><p>Monte a lista de comandos e leve o robô até as lâmpadas. Depois aprenda a repetir e a criar funções.</p><div class="btnrow"><a class="cta" href="jogo/robo/">Jogar</a><a class="cta cream baixa" href="baixar/robo-maker.html" download aria-label="Baixar Robô Maker">Baixar</a></div></div></article>
+    <article class="card y slab jogo-c"><a href="jogo/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-circuitos.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">20 fases · eletrônica</p><h2>Ligue o LED</h2><p>Puxe os cabos e faça a corrente dar a volta.</p><div class="btnrow"><a class="cta" href="jogo/">Jogar</a><a class="cta cream baixa" href="baixar/ligue-o-led.html" download aria-label="Baixar Ligue o LED">Baixar</a></div></div></article>
+    <article class="card p slab jogo-c"><a href="jogo/luz/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-luz.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">15 fases + modo livre · luz e cor</p><h2>Laboratório da Luz</h2><p>Some vermelho, verde e azul até chegar na cor pedida.</p><div class="btnrow"><a class="cta" href="jogo/luz/">Jogar</a><a class="cta cream baixa" href="baixar/laboratorio-da-luz.html" download aria-label="Baixar Laboratório da Luz">Baixar</a></div></div></article>
+    <article class="card t slab jogo-c"><a href="jogo/robo/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-robo.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">15 fases · programação</p><h2>Robô Maker</h2><p>Monte os comandos e leve o robô até as lâmpadas.</p><div class="btnrow"><a class="cta" href="jogo/robo/">Jogar</a><a class="cta cream baixa" href="baixar/robo-maker.html" download aria-label="Baixar Robô Maker">Baixar</a></div></div></article>
+  </section>
+  <section class="sec" id="casa">
+    <h2>Longe da tela</h2>
+    <div class="texto"><p>Quatro atividades com papel, papelão e sucata, com ficha para imprimir. <a href="faca-em-casa.html">Fazer em casa</a></p></div>
   </section>
   <section class="sec" id="offline">
     <h2>Jogar sem internet</h2>
@@ -150,7 +154,10 @@
       <details id="computador"><summary>Computador</summary><div class="c"><p>Baixe o jogo num arquivo só e abra com dois cliques. Dá para levar no pen drive para a sala de aula.</p><ul class="baixar"><li><a href="baixar/ligue-o-led.html" download>Baixar Ligue o LED</a></li><li><a href="baixar/laboratorio-da-luz.html" download>Baixar Laboratório da Luz</a></li><li><a href="baixar/robo-maker.html" download>Baixar Robô Maker</a></li></ul></div></details>
     </div>
   </section>
-  <p class="foot">© 2026 Ateliê MAKER · Pelotas / RS / Brasil · Materializamos o imaginário</p>
+  <footer class="rodape">
+    <p>Ateliê MAKER · Pelotas, RS</p>
+    <div><a href="https://wa.me/5553981183795?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20MAKER%20e%20gostaria%20de%20conversar.">WhatsApp</a><a href="https://www.instagram.com/ateliemaker/">Instagram</a><a href="mailto:ateliemkr@gmail.com">ateliemkr@gmail.com</a></div>
+  </footer>
 </main>
 <script>
 /* abre as instruções do aparelho da pessoa; no celular, "Baixar" leva às instruções, porque o arquivo só abre bem no computador */

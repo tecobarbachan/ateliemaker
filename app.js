@@ -23,7 +23,7 @@
 
   /* ---------- 2. convite para instalar o jogo ---------- */
   function montarCaixa() {
-    if (doc.getElementById('appbox') || /(jogos|app|escolas)\.html$/.test(location.pathname)) return;
+    if (doc.getElementById('appbox') || true /* aviso dos jogos retirado: há o link Jogos no menu */) return;
     var foot = doc.querySelector('.foot');
     if (!foot) return;
     var css = doc.createElement('style');

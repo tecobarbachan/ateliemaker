@@ -383,6 +383,16 @@ form.res .cta{justify-content:center}
 </style>
 <link rel="stylesheet" href="compat-inicio.css">
 <script src="app.js" defer></script>
+<link rel="stylesheet" href="enxuto.css">
+<style>
+.casa{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px;align-items:start}.nav{margin-bottom:34px}
+.mesa1 h1{margin:0 0 10px;font-size:44px;font-size:clamp(38px,5vw,64px)}.mesa1 .lede{margin:0 0 20px}
+#missao,#pips,#mapa,#prog,.mesa1 .cloud,.mesa1 .stagewrap::before{display:none!important}.mesa1 .bar{justify-content:flex-start}
+.lado h2{margin:8px 0 14px;font-size:32px;line-height:1.08}.lado p{margin:0 0 20px;font-size:17px;line-height:1.5}
+.lado ul{margin:0;padding:0;list-style:none;border-bottom:2px solid var(--ln)}.lado li{padding:14px 0;border-top:2px solid var(--ln);font-size:16px;line-height:1.4}
+.lado li a{display:block;margin-bottom:2px;font-family:var(--display);font-size:24px;line-height:1.15;color:var(--navy);text-underline-offset:5px;text-decoration-thickness:2px}
+@media (max-width:900px){.casa{grid-template-columns:minmax(0,1fr);gap:44px}}
+</style>
 </head>
 <body>
 
@@ -483,33 +493,12 @@ form.res .cta{justify-content:center}
 </div>
     <nav class="nav" aria-label="Principal">
     <a class="brand" href="./">Ateliê MAKER<small>Pelotas · RS</small></a>
-    <div class="links"><a href="./" aria-current="page">Início</a><a href="o-atelie.html">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html">Escolas</a><a href="projetos.html">Projetos</a><a href="faca-em-casa.html">Faça em casa</a><a href="jogos.html">Jogos</a><a href="quem-somos.html">Quem somos</a><a href="contato.html">Contato</a></div>
+    <div class="links"><a href="o-atelie.html">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html">Escolas</a><a href="projetos.html">Projetos</a><a href="jogos.html">Jogos</a><a href="contato.html">Contato</a></div>
   </nav>
-  <header class="head">
-    <div class="tallywrap" aria-label="Sua fase">
-      <span class="bar1" aria-hidden="true"></span>
-      <div class="tally" id="pips"></div>
-    </div>
-    <div>
-      <p class="kick">Quer saber mais sobre o Ateliê MAKER?</p>
-      <h1>Ligue <mark>20 circuitos</mark> e acenda a logo!</h1>
-      <p class="lede">Puxe um cabo de um terminal até outro. Vermelho é o +, azul é o −. Toque num cabo para tirá-lo e arraste os aparelhos para onde quiser (só a logo fica parada). A corrente sai do + da bateria e precisa voltar pelo −.</p>
-    </div>
-    <div class="ticket" aria-hidden="true">Admit one<b>Ateliê MAKER</b><div>Nº 2026 · Pelotas/RS<br>Mão na massa</div></div>
-  </header>
-
-  <div class="table">
-    <aside class="col l" aria-label="Sobre o ateliê">
-      <div class="tile">
-        <svg class="face" aria-hidden="true"><use href="#i1"/></svg>
-        <h3>Aulas extraclasse</h3>
-        <p>Atividades integradas ao calendário da escola, com turmas por faixa etária.</p>
-      </div>
-      <svg class="coiled" viewBox="0 0 220 64" aria-hidden="true"><path d="M110 0V10C110 26 70 14 76 30C82 46 118 34 112 20C106 8 146 18 140 40C136 52 118 56 110 64" fill="none" stroke="#3f8f84" stroke-width="3.4" stroke-linecap="round"/><rect x="102" y="0" width="16" height="9" rx="2" fill="#e8782b"/></svg>
-            <div class="keys" aria-hidden="true"><span class="k1">ESC</span><span class="k2">LUZ</span><span class="k3">ENTR</span></div>
-      <svg class="zig" viewBox="0 0 220 40" aria-hidden="true"><path d="M6 30L26 8L46 30L66 8L86 30L106 8L126 30L146 8L166 30L186 8L206 30" fill="none" stroke="#2b78b5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="212" cy="8" r="5" fill="#e5483b"/></svg>
-    </aside>
-
+  <div class="casa">
+    <div class="mesa1">
+      <h1>Acenda a <mark>logo!</mark></h1>
+      <p class="lede">Puxe um cabo do + da pilha até a lâmpada e volte pelo −.</p>
     <div class="center">
       <p class="missao" id="missao" aria-live="polite"></p>
       <div class="stagewrap"><svg class="cloud a" aria-hidden="true"><use href="#cloud"/></svg><svg class="cloud b" aria-hidden="true"><use href="#cloud"/></svg><div class="stage"><svg id="board" viewBox="0 0 860 720" role="img" aria-label="Bancada com a logo do Ateliê MAKER. A lâmpada da logo é o LED. Arraste dos terminais dos aparelhos para ligar cabos."></svg></div></div>
@@ -523,61 +512,21 @@ form.res .cta{justify-content:center}
         <button id="clearBtn" type="button" class="cream">Limpar cabos</button>
       </div>
     </div>
-
-    <aside class="col r" aria-label="Mais sobre o ateliê">
-      <div class="tile pk">
-        <svg class="face" aria-hidden="true"><use href="#i2"/></svg>
-        <h3>Objetos interativos</h3>
-        <p>Para feiras, salas de aula e marcas, feitos sob demanda.</p>
-      </div>
-            <div class="burst" aria-hidden="true">
-        <svg viewBox="0 0 220 220"><polygon points="110.0,12.5 123.1,44.2 149.1,15.7 146.7,55.1 181.1,38.9 168.3,71.0 196.7,74.1 180.7,95.9 203.5,110.0 179.7,123.9 196.8,146.0 165.1,146.8 180.0,180.0 152.5,173.7 146.3,197.5 123.3,176.8 110.0,211.8 94.7,186.8 71.3,203.4 70.8,168.7 34.6,185.4 55.4,146.5 13.0,150.2 42.3,123.5 15.0,110.0 44.6,97.0 20.1,72.8 46.5,67.5 42.4,42.4 69.4,49.2 71.0,15.8 96.3,41.1" fill="#f2c52e" stroke="#e8782b" stroke-width="4" stroke-linejoin="round"/><path d="M40 150C28 110 70 70 120 84C170 98 168 148 126 150C92 152 90 112 124 112" fill="none" stroke="#fff6d6" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>
-        <span>Materializamos o imaginário</span>
-      </div>
-    </aside>
+    <div class="tally" id="pips" hidden></div><div class="mapa" id="mapa" hidden></div><i id="prog" hidden></i>
+    </div>
+    <section class="lado" aria-label="O Ateliê MAKER">
+      <h2>Arte e tecnologia com a mão na massa</h2>
+      <p>O Ateliê MAKER ensina crianças, jovens e adultos a tirar ideias da cabeça e construir com as próprias mãos.</p>
+      <ul><li><a href="cursos.html">Cursos</a>Mão na Massa, Arduino e serigrafia</li><li><a href="escolas.html">Para escolas</a>Atividades do 1º ano ao Ensino Médio</li><li><a href="projetos.html">Projetos</a>Objetos interativos sob medida</li><li><a href="jogos.html">Jogos</a>As 20 fases deste e mais dois</li></ul>
+    </section>
   </div>
-
-  <section class="dock" aria-label="Mapa das fases">
-    <div class="mapa" id="mapa"></div>
-    <div class="prog" aria-hidden="true"><i id="prog"></i></div>
-    <div class="dockfoot">
-      <span>Três fases ligadas abrem o ateliê. As outras são para quem quer ir mais longe. Seu progresso fica salvo neste aparelho.</span>
-      <button type="button" class="skipbtn" id="skipBtn">Não sei ligar, mas quero aprender. Quero entrar no site</button>
-    </div>
-    <div class="vert" aria-hidden="true">Materializamos o imaginário</div>
-  </section>
-
-  <section class="drawer" id="atelie" aria-label="Dentro do Ateliê MAKER">
-    <div class="lock" id="lock">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="14" width="22" height="15" rx="3" fill="#f2c52e" stroke="#3a2d2a" stroke-width="2.4"/><path d="M10 14V10a6 6 0 0 1 12 0v4" fill="none" stroke="#3a2d2a" stroke-width="2.6"/><circle cx="16" cy="21.5" r="2.2" fill="#3a2d2a"/></svg>
-      <p>Aqui dentro estão as boas-vindas ao ateliê e os caminhos para o resto do site. A gaveta abre quando você ligar as três primeiras fases.</p>
-    </div>
-    <div class="inside" id="inside" hidden>
-      <h2 id="insideTitle" tabindex="-1">Boas-vindas ao Ateliê MAKER</h2>
-      <p class="skipnote" id="skipnote" hidden>Tudo bem não saber ligar ainda. É exatamente isso que se aprende aqui. Quando quiser, volte lá em cima e acenda a lâmpada.</p>
-      <div class="prose">
-        <p class="lead">O Ateliê MAKER é um lugar onde as ideias saem da cabeça e ganham corpo. Aqui, crianças, jovens e adultos desenham, constroem, testam, erram, consertam e, no fim, seguram nas mãos algo que antes só existia na imaginação.</p>
-        <p>Unimos duas tradições que parecem distantes, mas falam a mesma língua: o ateliê do artista e a cultura maker. O resultado é uma experiência de aprendizagem viva, coletiva e cheia de sentido, em que arte, ciência e tecnologia caminham juntas.</p>
-        <p class="big">Materializamos o imaginário. Esse é o nosso jeito de ensinar, criar e enxergar o mundo.</p>
-      </div>
-      <h3 class="sub">Por onde começar</h3>
-      <div class="cards c4">
-    <a class="card y linkcard" href="o-atelie.html"><h3>O ateliê</h3><p>Cultura maker, o que é um ateliê e a fusão dos dois.</p><span class="chip">Ler mais →</span></a>
-    <a class="card t linkcard" href="cursos.html"><h3>Cursos</h3><p>Mão na Massa, Arduino, serigrafia e o que fazemos.</p><span class="chip">Ler mais →</span></a>
-    <a class="card p linkcard" href="projetos.html"><h3>Projetos</h3><p>Objetos interativos e o arquivo vivo do ateliê.</p><span class="chip">Ler mais →</span></a>
-    <a class="card y linkcard" href="jogos.html"><h3>Jogos</h3><p>Circuitos, luz e um robô para programar. Também sem internet.</p><span class="chip">Jogar →</span></a>
-    <a class="card t linkcard" href="faca-em-casa.html"><h3>Faça em casa</h3><p>Atividades com papel, papelão e sucata, com ficha para baixar.</p><span class="chip">Começar →</span></a>
-    <a class="card b linkcard" href="quem-somos.html"><h3>Quem somos</h3><p>Um coletivo de gente que cria com as mãos.</p><span class="chip">Ler mais →</span></a>
-  </div>
-      <div class="cards" style="grid-template-columns:1fr;margin-top:30px">
-        <article class="card d"><h3>Venha materializar o imaginário com a gente.</h3><p>Fale conosco para conhecer as modalidades, montar uma proposta para sua escola ou desenvolver um objeto interativo sob medida.</p><div class="btnrow"><a class="cta" href="https://wa.me/5553981183795?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20MAKER%20e%20gostaria%20de%20conversar.">Conversar pelo WhatsApp</a><a class="cta cream" href="https://www.instagram.com/ateliemaker/">Instagram @ateliemaker</a><a class="cta cream" href="mailto:ateliemkr@gmail.com">ateliemkr@gmail.com</a></div></article>
-      </div>
-    </div>
-  </section>
-  <p class="foot">Ateliê MAKER · Pelotas, RS · Materializamos o imaginário</p>
+  <footer class="rodape">
+    <p>Ateliê MAKER · Pelotas, RS</p>
+    <div><a href="https://wa.me/5553981183795?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20MAKER%20e%20gostaria%20de%20conversar.">WhatsApp</a><a href="https://www.instagram.com/ateliemaker/">Instagram</a><a href="mailto:ateliemkr@gmail.com">ateliemkr@gmail.com</a></div>
+  </footer>
 </main>
 
-<script>window.CIRCUITO={abreEm:3};</script>
+<script>window.CIRCUITO={};</script>
 <script src="jogo/circuitos.js"></script>
 
 </body>
