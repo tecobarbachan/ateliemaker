@@ -6,6 +6,7 @@ O site é feito de páginas simples, publicadas pelo GitHub Pages. Os jogos pode
 - `jogo/`: Ligue o LED, 20 fases. O jogo está em `jogo/circuitos.js`, que também é usado na página inicial.
 - `jogo/luz/`: Laboratório da Luz, 15 fases e modo livre.
 - `jogo/robo/`: Robô Maker, 15 fases.
+- `jogo/banda/`: Banda Maker, 12 fases, composição e palco. Os sons são feitos pelo navegador, sem arquivos de áudio.
 - `jogo/jogo.js`: botão "Instalar o jogo" e toque em iPhones e iPads antigos. Vale para os três.
 - `jogo/comum.js` e `jogo/jogos.css`: mapa de fases, progresso salvo e visual dos dois jogos novos.
 - `baixar/`: cada jogo num arquivo só, para abrir no computador sem internet.
