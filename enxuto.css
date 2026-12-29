@@ -60,3 +60,43 @@ body{padding:0}
 .no-app .nav{display:none}
 @media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.rodape{margin-top:64px;padding:40px 16px 32px}.rodape .marca img{width:220px;height:220px}.brand{font-size:28px}}
 .bg{display:none}
+/* ===== cores aproximadas da logo: preto #1e1f1d e amarelo #ecc92a mandam; vermelho, verde, azul e laranja entram nos detalhes ===== */
+:root{--ink:#1e1f1d;--navy:#1e1f1d;--dark:#1e1f1d;--ln:#1e1f1d;--soft:#4d4f49;--sun:#ecc92a;--yellow:#ecc92a;--tang:#ee7f2d;--orange:#ee7f2d;--leaf:#8ecb6b;--sky:#c3e5ec;--sky2:#8fd0e0;--cream:#f4e6b4;--blue:#1f6f98;--verm:#e5483b;--verde:#5bb85d;--azul:#4aa3cf}
+button,.cta{color:#1e1f1d;background:var(--tang);box-shadow:0 5px 0 #1e1f1d}
+button:hover,.cta:hover{background:#f7954b}button:active,.cta:active{box-shadow:0 1px 0 #1e1f1d}
+.cta.cream,button.cream{background:#fff;color:#1e1f1d;border:2.5px solid #1e1f1d;padding:9px 14px;box-shadow:0 5px 0 #1e1f1d}
+.mapa .fase{box-shadow:none}
+.linhas>li,.lado li{border-top-width:4px}
+.linhas{border-bottom:0}
+.linhas>li:nth-child(4n+1){border-top-color:var(--verm)}.linhas>li:nth-child(4n+2){border-top-color:var(--verde)}.linhas>li:nth-child(4n+3){border-top-color:var(--azul)}.linhas>li:nth-child(4n+4){border-top-color:var(--sun)}
+/* rodapé: textura e botões */
+.rodape{background-image:radial-gradient(rgba(30,31,29,.2) 1.4px,transparent 1.9px);background-size:22px 22px}
+.rodape .falar{display:flex;flex-wrap:wrap;justify-content:center;margin:30px -7px 0}
+.rodape .falar a{display:flex;align-items:center;margin:0 7px 14px;padding:13px 20px;background:#1e1f1d;color:#fff;border-radius:10px;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;transition:transform .15s}
+.rodape .falar a:hover{background:#fff;color:#1e1f1d;transform:translateY(-3px)}
+.rodape .falar svg{flex:none;width:22px;height:22px;margin-right:10px}
+/* ilustrações animadas */
+.duo{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.arte{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
+.gira{animation:gira 14s linear infinite}.gira.volta{animation-duration:8s;animation-direction:reverse}@keyframes gira{to{transform:rotate(360deg)}}
+.boia{animation:boia 4.5s ease-in-out infinite alternate}.b2{animation-duration:5.5s}.b3{animation-duration:3.8s}@keyframes boia{from{transform:translateY(-8px)}to{transform:translateY(10px)}}
+.vidro{fill:#fff}
+.ideia{--x:0;--y:0;cursor:pointer}
+.traco{stroke-dasharray:100;animation:traco 2.3s .2s linear both}@keyframes traco{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.corpo{animation:surge .55s cubic-bezier(.3,1.5,.5,1) both;transform-origin:260px 320px}
+.c0{animation-delay:3.6s}.c1{animation-delay:2.5s}.c2{animation-delay:2.9s}.c3{animation-delay:3.1s}.c4{animation-delay:3.3s}.c5{animation-delay:3.7s}
+@keyframes surge{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+.lapis{animation:some .5s 2.6s both}@keyframes some{to{opacity:0}}
+.acende.vidro{animation:vidro .3s 4.4s both}@keyframes vidro{from{fill:#fff}to{fill:#ffe45c}}
+.acende.raios{animation:raios 1.6s 4.4s ease-in-out infinite alternate both}@keyframes raios{from{opacity:0}30%{opacity:1}to{opacity:.55}}
+.pupila{transition:transform .45s ease-out;transform:translate(calc(var(--x)*17px),calc(var(--y)*13px))}
+.alavanca{transition:transform .45s ease-out;transform-origin:260px 478px;transform:rotate(calc(var(--x)*24deg))}
+.corrente{stroke-dasharray:2 18;animation:corre 1s linear infinite}@keyframes corre{to{stroke-dashoffset:-20}}
+.luz{animation:8s linear infinite both}.l1{animation-name:l1}.l2{animation-name:l2}.l3{animation-name:l3}.l4{animation-name:l4}
+@keyframes l1{0%,6%{opacity:0}9%,94%{opacity:1}100%{opacity:0}}@keyframes l2{0%,18%{opacity:0}21%,94%{opacity:1}100%{opacity:0}}@keyframes l3{0%,30%{opacity:0}33%,94%{opacity:1}100%{opacity:0}}@keyframes l4{0%,42%{opacity:0}45%,94%{opacity:1}100%{opacity:0}}
+.tudo.vidro{animation:tv 8s linear infinite}@keyframes tv{0%,52%{fill:#fff}55%,94%{fill:#ffe45c}100%{fill:#fff}}
+.tudo.raios{animation:tr 8s linear infinite}@keyframes tr{0%,52%{opacity:0}56%,94%{opacity:1}100%{opacity:0}}
+.ponteiro{transform-origin:286px 206px;animation:gira 6s linear infinite}
+.aceno{transform-origin:318px 482px;animation:aceno .7s ease-in-out infinite alternate}@keyframes aceno{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.arte{max-width:380px}}
+@media (prefers-reduced-motion:reduce){.arte *{animation:none!important;transition:none!important}.lapis{display:none}.vidro{fill:#ffe45c}}
