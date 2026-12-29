@@ -35,6 +35,14 @@
 @media (max-width:640px){.ganhos{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.monta{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.monta{padding:24px 16px}}
+.ident{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}.ident p{margin:0 0 14px;font-size:18px;line-height:1.5}
+.ident svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.t-luz{animation:tcor 14s linear infinite}.t-ac{animation:tac 3.5s ease infinite}.t-mao{animation:tmao 3.5s ease-in-out infinite}
+@keyframes tmao{0%,100%{transform:translate(-86px,26px)}26%,72%{transform:none}}
+@keyframes tac{0%,25%{opacity:0}31%,76%{opacity:1}84%,100%{opacity:0}}
+@keyframes tcor{0%,24.9%{fill:#e5483b;stroke:#e5483b}25%,49.9%{fill:#5bb85d;stroke:#5bb85d}50%,74.9%{fill:#4aa3cf;stroke:#4aa3cf}75%,100%{fill:#fff;stroke:#fff}}
+@media (max-width:900px){.ident{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media (prefers-reduced-motion:reduce){.t-luz,.t-ac,.t-mao{animation:none}}
 </style>
 </head>
 <body class="page">
@@ -163,6 +171,25 @@
   <section class="sec" id="ganha">
     <h2>O que a escola ganha</h2>
     <div class="texto"><p>Alunos mais autônomos, que explicam o que fizeram e por quê. Arte, ciência e tecnologia no mesmo projeto. E trabalhos para mostrar às famílias em feiras e mostras.</p><p>A escola escolhe entre quatro modalidades: <a href="cursos.html">Mão na Massa, Arduino, serigrafia ou música</a>.</p></div>
+  </section>
+  <section class="sec" id="identidade">
+    <div class="ident"><div><h2>A identidade MAKER</h2>
+      <p>Cada aluno ganha um cartão: a sua identidade MAKER. Quando ele encosta o cartão no totem do ateliê, uma luz acende e revela o seu grau.</p>
+      <p>Cada escola parceira recebe o seu totem. O objeto fica na escola e marca a parceria com o Ateliê MAKER.</p></div>
+<svg viewBox="0 -16 520 496" role="img" aria-label="Um aluno encosta o cartão identidade MAKER no totem do ateliê e a luz no topo acende">
+<circle cx="290" cy="244" r="206" fill="#8fd0e0"/><circle cx="290" cy="244" r="206" fill="url(#pt2)"/>
+<g class="t-ac"><g class="t-luz" fill="#e5483b" stroke="#e5483b"><circle cx="350" cy="84" r="72" stroke="none" opacity=".5"/><g stroke-width="9" stroke-linecap="round" fill="none"><path d="M350 6V-8M296 30L288 22M404 30L412 22M274 84H262M426 84H438"/></g></g></g>
+<g stroke="#1e1f1d" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M306 118V84A44 44 0 0 1 394 84V118Z" fill="#cfd2cb"/><g class="t-ac"><path class="t-luz" d="M306 118V84A44 44 0 0 1 394 84V118Z" fill="#e5483b" /></g><path d="M306 118V84A44 44 0 0 1 394 84V118Z" fill="none"/><path d="M326 82A24 24 0 0 1 344 62" fill="none" stroke="#fff" stroke-width="6"/>
+<rect x="288" y="118" width="124" height="22" rx="5" fill="#1e1f1d"/>
+<path d="M280 140H420L432 436H268Z" fill="#ecc92a"/><path d="M280 140H420L432 436H268Z" fill="url(#pt2)" stroke="none"/><rect x="246" y="436" width="208" height="22" rx="5" fill="#ee7f2d"/>
+<rect x="296" y="288" width="108" height="104" rx="14" fill="#1e1f1d"/></g>
+<image href="icons/logo-ateliemaker.svg" x="292" y="154" width="116" height="116"/>
+<g fill="none" stroke="#fffdf6" stroke-width="6" stroke-linecap="round"><path d="M362 326a20 20 0 0 1 0 28M374 316a34 34 0 0 1 0 48M386 306a50 50 0 0 1 0 68"/></g>
+<path d="M30 458H500" stroke="#1e1f1d" stroke-width="6" stroke-linecap="round"/>
+<g class="t-mao"><g stroke="#1e1f1d" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path d="M-60 423L128 366L142 414L-46 477Z" fill="#e5483b"/><path d="M122 362L142 420L160 414L142 356Z" fill="#fffdf6"/><path d="M146 360C166 346 190 344 214 352L232 366C238 384 226 402 206 406L160 412Z" fill="#c98f5f"/>
+<g transform="rotate(-7 270 340)"><rect x="190" y="298" width="150" height="94" rx="11" fill="#fffdf6"/><path d="M190 309A11 11 0 0 1 201 298H329A11 11 0 0 1 340 309V324H190Z" fill="#1e1f1d"/></g><path d="M196 352C212 346 232 350 242 360C248 368 240 378 228 376L204 374" fill="#c98f5f"/></g>
+<g transform="rotate(-7 270 340)"><text x="265" y="317" text-anchor="middle" font-family="Bagel Fat One,sans-serif" font-size="15" fill="#ecc92a">identidade MAKER</text><image href="icons/logo-ateliemaker.svg" x="274" y="329" width="58" height="58"/></g></g></svg></div>
   </section>
   <section class="sec" id="funciona">
     <h2>Como funciona</h2>
