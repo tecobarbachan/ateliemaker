@@ -3,8 +3,6 @@
 .cf,.dt,.vert,.ticket{display:none!important}
 .blob{display:none}
 .nav{margin-bottom:44px}
-.brand img{display:block;width:112px;height:112px;border-radius:50%}
-.brand:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:50%}
 .grande{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .page .grande .hero{max-width:none}
 .page .grande .lede{margin-top:34px}
@@ -33,11 +31,14 @@
 .album figure{margin:0}
 .album img{display:block;width:100%;height:auto;border-radius:10px}
 .album figcaption{margin-top:8px;font-size:16px}
-.rodape{margin-top:76px;padding-top:22px;border-top:2px solid var(--ln);display:flex;flex-wrap:wrap;justify-content:space-between;font-size:16px;line-height:1.5}
+.rodape{margin-top:76px;padding-top:28px;border-top:2px solid var(--ln);display:flex;flex-wrap:wrap;justify-content:space-between;font-size:16px;line-height:1.5}
 .rodape p{margin:0 24px 10px 0}
+.rodape .marca{display:block;margin:0 24px 14px 0}.rodape .marca img{display:block;width:170px;height:170px}
+.rodape .falar{align-self:center}
 .rodape a{display:inline-block;margin:0 20px 8px 0;color:var(--navy);font-weight:700;text-underline-offset:4px}
 @media (max-width:760px){
- .nav{margin-bottom:30px}.brand img{width:92px;height:92px}.sec{margin-top:48px}
+ .rodape .falar{align-self:flex-start}
+ .nav{margin-bottom:30px}.sec{margin-top:48px}
  .duo,.grande{grid-template-columns:minmax(0,1fr);gap:26px}
  .page .grande h1{font-size:58px;font-size:clamp(46px,16.4vw,92px)}
  .linhas>li{grid-template-columns:minmax(0,1fr);padding:16px 0}
