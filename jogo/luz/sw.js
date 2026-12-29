@@ -1,7 +1,7 @@
 /* Service worker do jogo "Laboratório da Luz" (Ateliê MAKER).
    Guarda o jogo no aparelho para funcionar sem internet.
    Ao publicar mudanças, aumente o número da VERSAO. Só apaga as cópias antigas deste jogo. */
-var PREFIXO = 'jogo-luz-', VERSAO = PREFIXO + 'v5';
+var PREFIXO = 'jogo-luz-', VERSAO = PREFIXO + 'v6';
 var ARQUIVOS = [
   '../../enxuto.css',
   '../../icons/logo-ateliemaker.svg',
@@ -40,6 +40,11 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+// Procura só na cópia deste jogo, para nunca pegar um visual antigo guardado por outro.
+function achar(req, solto) {
+  return caches.open(VERSAO).then(function (c) { return c.match(req, { ignoreSearch: !!solto }); });
+}
+
 function guardar(req, res) {
   if (res && res.ok && res.type === 'basic') {
     var copia = res.clone();
@@ -59,8 +64,8 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(new Promise(function (ok) {
       var feito = false;
       var copiaGuardada = function () {
-        return caches.match(req, { ignoreSearch: true }).then(function (r) {
-          return r || caches.match('index.html');
+        return achar(req, true).then(function (r) {
+          return r || achar('index.html');
         });
       };
       var t = setTimeout(function () {
@@ -78,8 +83,8 @@ self.addEventListener('fetch', function (e) {
 
   // Arquivos (estilos, fontes, ícones): usa a cópia guardada na hora e atualiza em segundo plano.
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(function (cache) {
-      var rede = fetch(req).then(function (res) { return guardar(req, res); }).catch(function () { return cache; });
+    achar(req).then(function (cache) {
+      var rede = fetch(req).then(function (res) { return guardar(req, res); }).catch(function () { return cache || achar(req, true); });
       return cache || rede;
     })
   );
