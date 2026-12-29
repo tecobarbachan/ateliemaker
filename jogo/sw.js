@@ -1,9 +1,9 @@
 /* Service worker do jogo "Ligue o LED" (Ateliê MAKER).
    Guarda o jogo no aparelho para funcionar sem internet.
    Ao publicar mudanças, aumente o número da VERSAO. Só apaga as cópias antigas deste jogo. */
-var PREFIXO = 'jogo-ligue-o-led-', VERSAO = PREFIXO + 'v3';
+var PREFIXO = 'jogo-ligue-o-led-', VERSAO = PREFIXO + 'v4';
 var ARQUIVOS = [
-  '../icons/logo.png',
+  '../icons/logo-ateliemaker.svg',
   './',
   'index.html',
   'jogo.js',
