@@ -38,11 +38,11 @@
 
   function montarCaixa() {
     if (instalado || window.AVULSO || doc.getElementById('appbox')) return;
-    var foot = doc.querySelector('.foot');
+    var foot = doc.querySelector('.rodape');
     if (!foot) return;
     var css = doc.createElement('style');
     css.textContent =
-      '.appbox{margin:40px auto 0;max-width:720px;padding:18px 20px;background:var(--paper2,#fcf5e2);border:2.5px solid var(--ink,#3a2d2a);border-radius:14px;box-shadow:5px 5px 0 rgba(58,45,42,.88);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center}' +
+      '.appbox{margin:56px auto 0;max-width:720px;box-sizing:border-box;width:92%;padding:18px 20px;background:var(--paper2,#fcf5e2);border:2.5px solid var(--ink,#3a2d2a);border-radius:14px;box-shadow:5px 5px 0 rgba(58,45,42,.88);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center}' +
       '.appbox img{width:56px;height:56px;border-radius:13px;margin:0 16px 0 0;-webkit-flex:none;flex:none}' +
       '.appbox .txt{-webkit-box-flex:1;-webkit-flex:1 1 220px;flex:1 1 220px;margin:6px 16px 6px 0}' +
       '.appbox h3{font-family:var(--display,sans-serif);font-weight:400;font-size:22px;line-height:1.1;margin:0 0 4px}' +
