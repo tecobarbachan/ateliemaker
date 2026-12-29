@@ -19,7 +19,7 @@
 <script src="app.js" defer></script>
 
 <style>
-.jogos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:20px}
+.jogos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:20px}
 .jogo-c{display:flex;flex-direction:column;padding:0;overflow:hidden}
 .jogo-c>a{display:block}.jogo-c img{display:block;width:100%;height:auto;border-bottom:2.5px solid var(--ln)}
 .jogo-c .t{display:flex;flex-direction:column;flex:1 1 auto;padding:18px 20px 22px}
@@ -31,7 +31,7 @@
 .offline summary:focus-visible{outline:3px solid var(--blue);outline-offset:-4px}
 .offline .c{padding:0 20px 18px}.offline ol{margin:0;padding-left:22px}.offline li{margin:0 0 8px}
 .baixar{list-style:none;margin:14px 0 0;padding:0}.baixar li{margin:0 0 8px}.baixar a{color:var(--navy);font-weight:700}
-@media (max-width:900px){.jogos{grid-template-columns:minmax(0,1fr);max-width:520px}}
+@media (max-width:700px){.jogos{grid-template-columns:minmax(0,1fr);max-width:520px}}
 </style>
 </head>
 <body class="page">
@@ -134,12 +134,13 @@
   </nav>
   <header class="hero">
     <h1>Jogue, erre e <mark>descubra.</mark></h1>
-    <p class="lede">Três jogos grátis de eletrônica, luz e programação. Funcionam sem internet.</p>
+    <p class="lede">Quatro jogos grátis de eletrônica, luz, programação e música. Funcionam sem internet.</p>
   </header>
   <section class="jogos" aria-label="Jogos">
     <article class="card y slab jogo-c"><a href="jogo/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-circuitos.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">20 fases · eletrônica</p><h2>Ligue o LED</h2><p>Puxe os cabos e faça a corrente dar a volta.</p><div class="btnrow"><a class="cta" href="jogo/">Jogar</a><a class="cta cream baixa" href="baixar/ligue-o-led.html" download aria-label="Baixar Ligue o LED">Baixar</a></div></div></article>
     <article class="card p slab jogo-c"><a href="jogo/luz/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-luz.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">15 fases + modo livre · luz e cor</p><h2>Laboratório da Luz</h2><p>Some vermelho, verde e azul até chegar na cor pedida.</p><div class="btnrow"><a class="cta" href="jogo/luz/">Jogar</a><a class="cta cream baixa" href="baixar/laboratorio-da-luz.html" download aria-label="Baixar Laboratório da Luz">Baixar</a></div></div></article>
     <article class="card t slab jogo-c"><a href="jogo/robo/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-robo.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">15 fases · programação</p><h2>Robô Maker</h2><p>Monte os comandos e leve o robô até as lâmpadas.</p><div class="btnrow"><a class="cta" href="jogo/robo/">Jogar</a><a class="cta cream baixa" href="baixar/robo-maker.html" download aria-label="Baixar Robô Maker">Baixar</a></div></div></article>
+    <article class="card p slab jogo-c"><a href="jogo/banda/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-banda.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">12 fases + composição + palco · música</p><h2>Banda Maker</h2><p>Aprenda ritmo e notas, monte a sua música e toque no palco.</p><div class="btnrow"><a class="cta" href="jogo/banda/">Jogar</a><a class="cta cream baixa" href="baixar/banda-maker.html" download aria-label="Baixar Banda Maker">Baixar</a></div></div></article>
   </section>
   <section class="sec" id="casa">
     <h2>Longe da tela</h2>
@@ -151,7 +152,7 @@
     <div class="offline">
       <details id="ios"><summary>iPhone e iPad</summary><div class="c"><ol><li>Abra o jogo no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b>, o quadrado com a seta para cima.</li><li>Escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</li><li>Abra o jogo pelo ícone uma vez, ainda com internet.</li></ol></div></details>
       <details id="android"><summary>Android</summary><div class="c"><ol><li>Abra o jogo no <b>Chrome</b>.</li><li>No fim da página, toque em <b>Instalar o jogo</b>.</li><li>Se nada abrir, toque no menu <b>⋮</b> e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol></div></details>
-      <details id="computador"><summary>Computador</summary><div class="c"><p>Baixe o jogo num arquivo só e abra com dois cliques. Dá para levar no pen drive para a sala de aula.</p><ul class="baixar"><li><a href="baixar/ligue-o-led.html" download>Baixar Ligue o LED</a></li><li><a href="baixar/laboratorio-da-luz.html" download>Baixar Laboratório da Luz</a></li><li><a href="baixar/robo-maker.html" download>Baixar Robô Maker</a></li></ul></div></details>
+      <details id="computador"><summary>Computador</summary><div class="c"><p>Baixe o jogo num arquivo só e abra com dois cliques. Dá para levar no pen drive para a sala de aula.</p><ul class="baixar"><li><a href="baixar/ligue-o-led.html" download>Baixar Ligue o LED</a></li><li><a href="baixar/laboratorio-da-luz.html" download>Baixar Laboratório da Luz</a></li><li><a href="baixar/robo-maker.html" download>Baixar Robô Maker</a></li><li><a href="baixar/banda-maker.html" download>Baixar Banda Maker</a></li></ul></div></details>
     </div>
   </section>
 </main>
