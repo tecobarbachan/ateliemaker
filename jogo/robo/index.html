@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="../../site.css">
 <link rel="stylesheet" href="../../compat.css">
 <link rel="stylesheet" href="../jogos.css">
+<link rel="stylesheet" href="../../enxuto.css?v=6">
 <style>
 .paleta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .cmd{justify-content:flex-start;padding:10px 12px;color:var(--navy);border:2.5px solid var(--navy);box-shadow:0 4px 0 var(--navy);text-transform:none;letter-spacing:0;font-size:13.5px;text-align:left}
@@ -35,7 +36,6 @@
 .tira:hover{background:var(--ln);color:#fff}.tira:active{transform:none;box-shadow:none}
 #robo{transition:transform .32s ease}@media (prefers-reduced-motion:reduce){#robo{transition:none}}
 </style>
-<style>.cf,.dt{display:none!important}</style>
 </head>
 <body class="page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -131,10 +131,12 @@
 
 
 </div>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="../../">Ateliê MAKER</a>
+    <div class="links"><a href="../../o-atelie.html">O ateliê</a><a href="../../cursos.html">Cursos</a><a href="../../escolas.html">Escolas</a><a href="../../projetos.html">Projetos</a><a href="../../jogos.html" aria-current="page">Jogos</a><a href="../../contato.html">Contato</a></div>
+  </nav>
   <div class="jg">
-  <a class="volta" href="../../jogos.html">← Todos os jogos</a>
   <header class="hero">
-    <p class="kick">Jogo do Ateliê MAKER</p>
     <h1>Programe o <mark>robô</mark></h1>
     <p class="lede">Monte a lista de comandos e acenda todas as lâmpadas. São 15 fases, da primeira curva até as funções.</p>
   </header>
@@ -153,9 +155,12 @@
     </div>
   </div>
   <nav class="mapa" id="mapa" aria-label="Fases"></nav>
-  <p class="foot"><a href="../../"><img src="../../icons/logo-ateliemaker.svg" width="150" height="150" alt="Ateliê MAKER, materializamos o imaginário" style="width:150px;height:150px"></a></p>
   </div>
 </main>
+<footer class="rodape">
+  <a class="marca" href="../../"><img src="../../icons/logo-ateliemaker.svg" width="260" height="260" alt="Ateliê MAKER, materializamos o imaginário"></a>
+  <p class="falar"><a href="https://wa.me/5553981183795?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20MAKER%20e%20gostaria%20de%20conversar.">WhatsApp</a><a href="https://www.instagram.com/ateliemaker/">Instagram</a><a href="mailto:ateliemkr@gmail.com">ateliemkr@gmail.com</a></p>
+</footer>
 <script>window.APP={"nome": "Robô Maker", "icone": "icone-192.png", "arquivo": "../../baixar/robo-maker.html"};</script>
 <script src="../jogo.js"></script>
 <script src="../comum.js"></script>
