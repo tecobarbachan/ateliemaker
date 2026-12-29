@@ -574,43 +574,8 @@ form.res .cta{justify-content:center}
       </div>
     </div>
   </section>
-  <section class="imersao" id="imersao" aria-labelledby="imTitle">
-    <span class="tape">Atenção</span>
-    <div>
-      <h2 id="imTitle">Imersão MAKER no ateliê</h2>
-      <p class="shout">Em dezembro o André Barbachan vai abrir o seu ateliê na praia do Laranjal para diversas atividades!</p>
-      <ul class="acts"><li>Passeio na praia</li><li>Elaboração de objetos</li><li>Culinária</li><li>Cultivo na horta</li><li>Jiu-jitsu</li><li>Meditação</li><li>Cinema ao entardecer</li></ul>
-      <p><strong>Te liga! Reserva tua vaga!</strong></p>
-      <span class="when">A programação oficial será publicada dia 28/11</span>
-    </div>
-    <form class="res" id="resForm" novalidate>
-      <h3>Reserve a sua vaga</h3>
-      <label>Nome<input name="nome" id="rNome" type="text" autocomplete="name" required></label>
-      <label>Telefone<input name="tel" id="rTel" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label>E-mail<input name="mail" id="rMail" type="email" autocomplete="email" required></label>
-      <button class="cta" type="submit">Reservar minha vaga</button>
-      <p class="small">Ao enviar, abrimos o WhatsApp do ateliê com os seus dados para você confirmar a reserva.</p>
-      <p class="msg" id="resMsg" aria-live="polite"></p>
-    </form>
-  </section>
   <p class="foot">Ateliê MAKER · Pelotas, RS · Materializamos o imaginário</p>
 </main>
-<script>
-(function(){
-  var f=document.getElementById("resForm");if(!f)return;
-  var m=document.getElementById("resMsg"),WA="5553981183795";
-  f.addEventListener("submit",function(e){
-    e.preventDefault();
-    var n=document.getElementById("rNome").value.trim(),t=document.getElementById("rTel").value.trim(),em=document.getElementById("rMail").value.trim();
-    var ok=n.length>1&&t.replace(/\D/g,"").length>=8&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
-    if(!ok){m.textContent="Confira o nome, o telefone (com DDD) e o e-mail.";return}
-    var txt="Olá! Quero reservar minha vaga na Imersão MAKER de dezembro.\nNome: "+n+"\nTelefone: "+t+"\nE-mail: "+em;
-    var url="https://wa.me/"+WA+"?text="+encodeURIComponent(txt);
-    m.innerHTML='Quase lá! Toque aqui para enviar pelo WhatsApp: <a href="'+url+'" target="_blank" rel="noopener">Enviar minha reserva</a>';
-    try{window.open(url,"_blank","noopener")}catch(x){}
-  });
-})();
-</script>
 
 <script>window.CIRCUITO={abreEm:3};</script>
 <script src="jogo/circuitos.js"></script>
