@@ -23,7 +23,7 @@
 
   /* ---------- 2. convite para instalar o jogo ---------- */
   function montarCaixa() {
-    if (doc.getElementById('appbox') || /app\.html$/.test(location.pathname)) return;
+    if (doc.getElementById('appbox') || /(jogos|app)\.html$/.test(location.pathname)) return;
     var foot = doc.querySelector('.foot');
     if (!foot) return;
     var css = doc.createElement('style');
@@ -38,8 +38,8 @@
     box.className = 'appbox'; box.id = 'appbox';
     box.innerHTML =
       '<img src="icons/apple-touch-icon.png" alt="">' +
-      '<div class="txt"><h3>Leve o jogo no bolso</h3><p>Instale o Ligue o LED no iPhone, iPad ou Android e jogue mesmo sem internet.</p></div>' +
-      '<a class="cta" href="app.html">Instalar o jogo</a>';
+      '<div class="txt"><h3>Leve os jogos no bolso</h3><p>Circuitos, luz e um robô para programar. Instale e jogue mesmo sem internet.</p></div>' +
+      '<a class="cta" href="jogos.html">Ver os jogos</a>';
     foot.parentNode.insertBefore(box, foot);
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', montarCaixa); else montarCaixa();
