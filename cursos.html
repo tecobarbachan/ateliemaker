@@ -16,6 +16,23 @@
 <link rel="stylesheet" href="compat.css">
 <link rel="stylesheet" href="enxuto.css?v=7">
 <script src="app.js" defer></script>
+<style id="icones">
+.cur>li{grid-template-columns:96px minmax(0,270px) minmax(0,1fr);gap:6px 26px;align-items:start}
+.cur h3{padding-top:14px}.cur>li>div{padding-top:12px}
+.ic{display:block;width:96px;height:96px;overflow:visible}
+.martelo{transform-origin:90px 42px;animation:martelo 1.3s cubic-bezier(.6,0,.9,.5) infinite}
+@keyframes martelo{0%,12%{transform:none}55%,65%{transform:rotate(34deg)}88%{transform:none}94%{transform:rotate(5deg)}100%{transform:none}}
+.prego{animation:prego 1.3s linear infinite}@keyframes prego{0%,30%{transform:translateY(0)}31%,86%{transform:translateY(-5px)}89%,100%{transform:translateY(0)}}
+.led{fill:#fffdf6;animation:led1 1.6s steps(1) infinite}.led.dois{animation-name:led2}
+@keyframes led1{0%{fill:#e5483b}50%{fill:#fffdf6}}@keyframes led2{0%{fill:#fffdf6}50%{fill:#ffe45c}}
+.rodo{animation:rodo 3.4s ease-in-out infinite}@keyframes rodo{0%,10%{transform:none}55%,85%{transform:translateY(46px)}100%{transform:none}}
+.tela{transform-origin:50px 74.5px;animation:tela 3.4s ease-in-out infinite}@keyframes tela{0%,10%{transform:none}55%,85%{transform:scaleY(0)}86%,100%{transform:scaleY(0);opacity:1}}
+.bate{transform-origin:50px 56px;animation:bate 1.2s ease-out infinite}@keyframes bate{0%,60%,100%{transform:none}12%{transform:scale(1.14)}24%{transform:scale(1)}36%{transform:scale(1.09)}}
+.onda{animation:onda 1.2s ease-out infinite}.o2{animation-delay:.14s}@keyframes onda{0%,8%{opacity:.12}22%{opacity:1}75%,100%{opacity:.12}}
+.nota{animation:nota 2.4s ease-in-out infinite alternate}@keyframes nota{from{transform:translateY(1px) rotate(-3deg)}to{transform:translateY(-4px) rotate(3deg)}}
+@media (max-width:760px){.cur>li{grid-template-columns:76px minmax(0,1fr);gap:8px 16px;align-items:center}.ic{width:76px;height:76px}.cur h3,.cur>li>div{padding-top:0}.cur>li>div{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.ic *{animation:none!important}.tela{display:none}.led{fill:#ffe45c}}
+</style>
 </head>
 <body class="page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -121,11 +138,11 @@
     </header>
   <section class="sec">
     <h2>Quatro modalidades</h2>
-    <ul class="linhas">
-      <li><h3>Mão na Massa</h3><div><p class="pub">1º ano ao Ensino Médio</p><p>Ferramentas, papelão, madeira e os primeiros circuitos com LED. O curso tem quatro níveis:</p><ul class="niveis"><li><i class="lamp" style="background:#e5483b"></i>Luz Vermelha, 1º ao 4º ano</li><li><i class="lamp" style="background:#4cb866"></i>Luz Verde, 5º ao 7º ano</li><li><i class="lamp" style="background:#2f86b0"></i>Luz Azul, 8º e 9º ano</li><li><i class="lamp" style="background:#fff"></i>Luz Branca, Ensino Médio</li></ul></div></li>
-      <li><h3>Arduino e esculturas interativas</h3><div><p class="pub">6º ano ao Ensino Médio</p><p>Programar sensores, luzes, motores e sons em objetos que reagem ao toque e ao movimento.</p></div></li>
-      <li><h3>Serigrafia e gravura</h3><div><p class="pub">Todas as séries</p><p>Criar matrizes, preparar telas e imprimir as próprias imagens em papel e tecido.</p></div></li>
-      <li id="musica"><h3>Música, identidade e performance</h3><div><p class="pub">6º ano ao Ensino Médio</p><p>Compor com os sons do corpo e do lugar onde se vive: o coração, a voz, a rua, o campo. A turma grava, constrói instrumentos e termina com uma apresentação ao vivo. Não precisa saber tocar.</p></div></li>
+    <ul class="linhas cur">
+      <li><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#e5483b"/><g stroke="#1e1f1d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path class="prego" d="M40 59V78M34 59H46" fill="none"/><rect x="16" y="73" width="68" height="15" rx="3" fill="#ddb079"/><path d="M26 81h14M52 81h20" stroke="#a9763c" stroke-width="2.6"/><g class="martelo"><rect x="46" y="37" width="44" height="9" rx="4" fill="#ecc92a"/><path d="M31 26H49V56H31Z" fill="#d9dcd7"/></g></g></svg><h3>Mão na Massa</h3><div><p class="pub">1º ano ao Ensino Médio</p><p>Ferramentas, papelão, madeira e os primeiros circuitos com LED. O curso tem quatro níveis:</p><ul class="niveis"><li><i class="lamp" style="background:#e5483b"></i>Luz Vermelha, 1º ao 4º ano</li><li><i class="lamp" style="background:#4cb866"></i>Luz Verde, 5º ao 7º ano</li><li><i class="lamp" style="background:#2f86b0"></i>Luz Azul, 8º e 9º ano</li><li><i class="lamp" style="background:#fff"></i>Luz Branca, Ensino Médio</li></ul></div></li>
+      <li><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#5bb85d"/><g stroke="#1e1f1d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M35 44V26M43 44V26M63 44V26M71 44V26" fill="none" stroke-width="2.6"/><rect x="18" y="44" width="64" height="38" rx="5" fill="#4aa3cf"/><rect x="11" y="52" width="16" height="15" rx="2" fill="#d9dcd7"/><rect x="42" y="56" width="28" height="14" rx="2" fill="#1e1f1d"/><path d="M46 76v0M54 76v0M62 76v0M70 76v0" stroke-width="4"/><path class="led um" d="M31 27V19a8 8 0 0 1 16 0V27Z"/><path class="led dois" d="M59 27V19a8 8 0 0 1 16 0V27Z"/></g></svg><h3>Arduino e esculturas interativas</h3><div><p class="pub">6º ano ao Ensino Médio</p><p>Programar sensores, luzes, motores e sons em objetos que reagem ao toque e ao movimento.</p></div></li>
+      <li><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#4aa3cf"/><g stroke="#1e1f1d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="18" width="56" height="66" rx="3" fill="#ddb079"/><rect x="30" y="26" width="40" height="50" fill="#fffdf6"/><path d="M50 32L55 45L68 46L58 54L62 67L50 60L38 67L42 54L32 46L45 45Z" fill="#e5483b" stroke-width="2.6"/><rect class="tela" x="31.5" y="27.5" width="37" height="47" fill="#fffdf6" stroke="none"/><g class="rodo"><rect x="29" y="22" width="42" height="9" rx="2" fill="#ecc92a"/><path d="M33 31H67V35H33Z" fill="#1e1f1d" stroke-width="2"/></g></g></svg><h3>Serigrafia e gravura</h3><div><p class="pub">Todas as séries</p><p>Criar matrizes, preparar telas e imprimir as próprias imagens em papel e tecido.</p></div></li>
+      <li id="musica"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ecc92a"/><g stroke="#1e1f1d" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><g class="onda" fill="none"><path d="M23 40a17 17 0 0 0 0 24M77 40a17 17 0 0 1 0 24"/></g><g class="onda o2" fill="none"><path d="M14 33a29 29 0 0 0 0 38M86 33a29 29 0 0 1 0 38"/></g><path class="bate" d="M50 74C34 62 29 54 29 45A11 11 0 0 1 50 41A11 11 0 0 1 71 45C71 54 66 62 50 74Z" fill="#e5483b"/><g class="nota"><path d="M46 27V11L60 8V23" fill="none"/><circle cx="42" cy="27" r="4" fill="#1e1f1d"/><circle cx="56" cy="23" r="4" fill="#1e1f1d"/></g></g></svg><h3>Música, identidade e performance</h3><div><p class="pub">6º ano ao Ensino Médio</p><p>Compor com os sons do corpo e do lugar onde se vive: o coração, a voz, a rua, o campo. A turma grava, constrói instrumentos e termina com uma apresentação ao vivo. Não precisa saber tocar.</p></div></li>
     </ul>
     <p class="mais">Também damos aulas online e capacitamos educadores. <a href="escolas.html">Veja como levar para a sua escola</a>.</p>
   </section>
