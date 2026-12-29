@@ -1,9 +1,9 @@
 /* Service worker do jogo "Robô Maker" (Ateliê MAKER).
    Guarda o jogo no aparelho para funcionar sem internet.
    Ao publicar mudanças, aumente o número da VERSAO. Só apaga as cópias antigas deste jogo. */
-var PREFIXO = 'jogo-robo-', VERSAO = PREFIXO + 'v2';
+var PREFIXO = 'jogo-robo-', VERSAO = PREFIXO + 'v3';
 var ARQUIVOS = [
-  '../../icons/logo.png',
+  '../../icons/logo-ateliemaker.svg',
   './',
   'index.html',
   'robo.js',
