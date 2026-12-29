@@ -3,13 +3,7 @@
 .cf,.dt,.vert,.ticket{display:none!important}
 .blob{display:none}
 .nav{margin-bottom:44px}
-.grande{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
-.page .grande .hero{max-width:none}
-.page .grande .lede{margin-top:34px}
-.page .grande h1{font-size:72px;font-size:clamp(58px,9.4vw,128px);line-height:.92;margin-bottom:26px}
 .sec{margin-top:64px}
-.page .hero{max-width:760px}
-.page .hero h1{margin-bottom:16px}
 .page .hero .lede{max-width:56ch;font-size:19px;line-height:1.5}
 .duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
 .duo .foto{display:block;width:100%;height:auto;border:2.5px solid var(--ln);border-radius:12px}
@@ -31,16 +25,9 @@
 .album figure{margin:0}
 .album img{display:block;width:100%;height:auto;border-radius:10px}
 .album figcaption{margin-top:8px;font-size:16px}
-.rodape{margin-top:76px;padding-top:28px;border-top:2px solid var(--ln);display:flex;flex-wrap:wrap;justify-content:space-between;font-size:16px;line-height:1.5}
-.rodape p{margin:0 24px 10px 0}
-.rodape .marca{display:block;margin:0 24px 14px 0}.rodape .marca img{display:block;width:170px;height:170px}
-.rodape .falar{align-self:center}
-.rodape a{display:inline-block;margin:0 20px 8px 0;color:var(--navy);font-weight:700;text-underline-offset:4px}
 @media (max-width:760px){
- .rodape .falar{align-self:flex-start}
  .nav{margin-bottom:30px}.sec{margin-top:48px}
- .duo,.grande{grid-template-columns:minmax(0,1fr);gap:26px}
- .page .grande h1{font-size:58px;font-size:clamp(46px,16.4vw,92px)}
+ .duo{grid-template-columns:minmax(0,1fr);gap:26px}
  .linhas>li{grid-template-columns:minmax(0,1fr);padding:16px 0}
  .album{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 }
@@ -54,3 +41,22 @@
 .fz summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .fz details .passos{margin:20px 0 26px 12px}
 .fz .passos li.card{padding:14px 8px}
+/* ===== padrão de todas as páginas: topo, título e fechamento ===== */
+body{padding:0}
+.desk{padding:30px 32px 0;padding:30px clamp(18px,3vw,36px) 0}
+.brand{font-size:32px}
+.page .hero,.jogo1 .hero{max-width:none;margin:0}
+.page .hero h1{margin:0 0 24px;font-size:72px;font-size:clamp(46px,8.8vw,116px);line-height:.94}
+.duo{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.jg{max-width:none}
+.jg .hero h1,.jogo1 h1{margin:0 0 16px;font-size:52px;font-size:clamp(40px,6.2vw,80px);line-height:.95}
+.jogo1 .head{display:block}.jogo1 .tallywrap,.jogo1 .cloud,.jogo1 .stagewrap::before{display:none!important}
+.jogo1 .lede,.jg .hero .lede{max-width:56ch;font-size:19px;line-height:1.5}
+.rodape{margin-top:88px;padding:52px 20px 44px;background:var(--sun);border-top:2.5px solid var(--ln);text-align:center}
+.rodape .marca{display:inline-block;border-radius:50%}.rodape .marca img{display:block;width:260px;height:260px}
+.rodape .falar{margin:26px 0 0}
+.rodape .falar a{display:inline-block;margin:0 16px 8px;color:var(--navy);font-size:17px;font-weight:700;text-underline-offset:5px}
+.rodape a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+.no-app .nav{display:none}
+@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.rodape{margin-top:64px;padding:40px 16px 32px}.rodape .marca img{width:220px;height:220px}.brand{font-size:28px}}
+.bg{display:none}
