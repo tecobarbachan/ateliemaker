@@ -1,7 +1,7 @@
 /* Service worker do jogo "Laboratório da Luz" (Ateliê MAKER).
    Guarda o jogo no aparelho para funcionar sem internet.
    Ao publicar mudanças, aumente o número da VERSAO. Só apaga as cópias antigas deste jogo. */
-var PREFIXO = 'jogo-luz-', VERSAO = PREFIXO + 'v4';
+var PREFIXO = 'jogo-luz-', VERSAO = PREFIXO + 'v5';
 var ARQUIVOS = [
   '../../enxuto.css',
   '../../icons/logo-ateliemaker.svg',
