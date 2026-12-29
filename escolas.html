@@ -31,6 +31,11 @@
 .frase{margin:34px 0 0;padding:22px 26px;background:var(--sun);border:2.5px solid var(--ln);border-radius:10px;color:var(--navy)}
 .frase strong{display:block;font-family:var(--display);font-weight:400;font-size:30px;font-size:clamp(26px,3.8vw,42px);line-height:1.05;margin-bottom:8px}
 .frase p{margin:0;max-width:66ch}
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.fotos figure{margin:0;background:#fffaf0;border:2.5px solid var(--ln);border-radius:8px;overflow:hidden}
+.fotos img{display:block;width:100%;height:auto;border-bottom:2.5px solid var(--ln)}
+.fotos figcaption{padding:10px 14px 12px;font-family:var(--display);font-size:19px;line-height:1.1;color:var(--navy)}
+@media (max-width:760px){.fotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fotos figcaption{font-size:17px;padding:9px 10px 11px}}
 .publico{margin:0;font-family:var(--mono);font-weight:600;font-size:12.5px}
 .comof{width:100%;border-collapse:collapse;background:#fffaf0;border:2.5px solid var(--ln)}
 .comof th,.comof td{padding:14px 18px;text-align:left;vertical-align:top;border-top:2px solid var(--ln);font-size:16.5px;line-height:1.4}
@@ -194,6 +199,16 @@
       <article class="card levels"><span class="nv"><i class="lamp" style="background:#2f86b0"></i>Nível 3</span><h3>Luz Azul</h3><p>8º e 9º ano</p></article>
       <article class="card levels"><span class="nv"><i class="lamp" style="background:#fff"></i>Nível 4</span><h3>Luz Branca</h3><p>Ensino Médio</p></article>
     </div>
+  </section>
+  <section class="sec" id="trabalhos">
+    <h2>Do ateliê</h2>
+    <div class="fotos">
+      <figure><img src="fotos/papelao.jpg" width="530" height="530" loading="lazy" alt="Cabeça de papelão com olhos grandes e uma bola vermelha sobre uma caixa com a logo do ateliê"><figcaption>Personagem de papelão</figcaption></figure>
+      <figure><img src="fotos/arduino.jpg" width="530" height="530" loading="lazy" alt="Mãos ligando fios de um Arduino a uma placa com dois LEDs, um deles aceso em azul"><figcaption>LED aceso com Arduino</figcaption></figure>
+      <figure><img src="fotos/luz.jpg" width="530" height="530" loading="lazy" alt="Fita de LED colorida acesa no chão, ligada a um circuito"><figcaption>Desenho com fita de LED</figcaption></figure>
+      <figure><img src="fotos/desenho.jpg" width="530" height="530" loading="lazy" alt="Desenho de uma flor amarela e azul raspado sobre fundo preto, ao lado de um palito"><figcaption>Desenho raspado</figcaption></figure>
+    </div>
+    <p style="margin-top:18px">Veja mais no Instagram: <a href="https://www.instagram.com/ateliemaker/" style="color:var(--navy);font-weight:700">@ateliemaker</a></p>
   </section>
   <section class="sec" id="funciona">
     <h2>Como funciona na sua escola</h2>
