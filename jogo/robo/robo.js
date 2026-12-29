@@ -37,19 +37,19 @@
       var c = cel(x, y), X = ox + x * T, Y = oy + y * T;
       if (c === '#') h += '<rect x="' + (X + 10) + '" y="' + (Y + 16) + '" width="64" height="58" rx="6" fill="#c98f4e" stroke="#8a4b2a" stroke-width="3"/><path d="M' + (X + 10) + ' ' + (Y + 34) + 'H' + (X + 74) + '" stroke="#8a4b2a" stroke-width="3"/><rect x="' + (X + 34) + '" y="' + (Y + 16) + '" width="16" height="30" fill="#ecd9ac" opacity=".85"/>';
       else {
-        h += '<rect x="' + (X + 3) + '" y="' + (Y + 3) + '" width="78" height="78" rx="10" fill="#fffaf0" stroke="#d24f3a" stroke-width="2.4"/>';
+        h += '<rect x="' + (X + 3) + '" y="' + (Y + 3) + '" width="78" height="78" rx="10" fill="#fffaf0" stroke="#1e1f1d" stroke-width="2.4"/>';
         if (c === 'S') h += '<circle cx="' + (X + 42) + '" cy="' + (Y + 42) + '" r="27" fill="none" stroke="#a6d8e6" stroke-width="5" stroke-dasharray="7 7"/>';
         if (c === 'o') {
           var on = acesas[x + ',' + y];
-          if (on) h += '<circle cx="' + (X + 42) + '" cy="' + (Y + 38) + '" r="35" fill="#fbdf4b" opacity=".55"/>';
-          h += '<path d="M' + (X + 42) + ' ' + (Y + 16) + 'a19 19 0 0 1 11 34c-2 2-3 4-3 6h-16c0-2-1-4-3-6a19 19 0 0 1 11-34Z" fill="' + (on ? '#ffd21f' : '#e6e9f1') + '" stroke="#14214a" stroke-width="3" stroke-linejoin="round"/><path d="M' + (X + 35) + ' ' + (Y + 62) + 'h14M' + (X + 37) + ' ' + (Y + 68) + 'h10" stroke="#14214a" stroke-width="3.4" stroke-linecap="round"/>';
+          if (on) h += '<circle cx="' + (X + 42) + '" cy="' + (Y + 38) + '" r="35" fill="#ecc92a" opacity=".55"/>';
+          h += '<path d="M' + (X + 42) + ' ' + (Y + 16) + 'a19 19 0 0 1 11 34c-2 2-3 4-3 6h-16c0-2-1-4-3-6a19 19 0 0 1 11-34Z" fill="' + (on ? '#ecc92a' : '#e6e9f1') + '" stroke="#1e1f1d" stroke-width="3" stroke-linejoin="round"/><path d="M' + (X + 35) + ' ' + (Y + 62) + 'h14M' + (X + 37) + ' ' + (Y + 68) + 'h10" stroke="#1e1f1d" stroke-width="3.4" stroke-linecap="round"/>';
         }
       }
     }
     var fl = bate ? 9 : 0;
     h += '<g id="robo" style="transform:translate(' + (ox + robo.x * T + 42 + DX[robo.d] * fl) + 'px,' + (oy + robo.y * T + 42 + DY[robo.d] * fl) + 'px) rotate(' + robo.g + 'deg)" transform="translate(' + (ox + robo.x * T + 42) + ' ' + (oy + robo.y * T + 42) + ') rotate(' + robo.g + ')">';
-    h += '<rect x="-24" y="-33" width="36" height="11" rx="5" fill="#14214a"/><rect x="-24" y="22" width="36" height="11" rx="5" fill="#14214a"/><rect x="-27" y="-25" width="48" height="50" rx="9" fill="#8fb8ea" stroke="#14214a" stroke-width="3.2"/><rect x="-20" y="-9" width="17" height="18" rx="4" fill="#fbdf4b" stroke="#14214a" stroke-width="2.4"/>';
-    h += '<rect x="6" y="-19" width="24" height="38" rx="8" fill="#e9edf5" stroke="#14214a" stroke-width="3"/><circle cx="20" cy="-9" r="5.5" fill="#e5483b" stroke="#14214a" stroke-width="2"/><circle cx="20" cy="9" r="5.5" fill="#f2922e" stroke="#14214a" stroke-width="2"/><path d="M33 -6L42 0L33 6Z" fill="#d24f3a"/></g>';
+    h += '<rect x="-24" y="-33" width="36" height="11" rx="5" fill="#1e1f1d"/><rect x="-24" y="22" width="36" height="11" rx="5" fill="#1e1f1d"/><rect x="-27" y="-25" width="48" height="50" rx="9" fill="#8fb8ea" stroke="#1e1f1d" stroke-width="3.2"/><rect x="-20" y="-9" width="17" height="18" rx="4" fill="#ecc92a" stroke="#1e1f1d" stroke-width="2.4"/>';
+    h += '<rect x="6" y="-19" width="24" height="38" rx="8" fill="#e9edf5" stroke="#1e1f1d" stroke-width="3"/><circle cx="20" cy="-9" r="5.5" fill="#e5483b" stroke="#1e1f1d" stroke-width="2"/><circle cx="20" cy="9" r="5.5" fill="#f2922e" stroke="#1e1f1d" stroke-width="2"/><path d="M33 -6L42 0L33 6Z" fill="#1e1f1d"/></g>';
     svg.innerHTML = h;
   }
   function fila(l, max, qual, k) {
