@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ecc92a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Xadrez Maker">
+<meta name="format-detection" content="telephone=no">
+<script>/* aparelhos antigos: detecta suporte a gap em flexbox */(function(){var d=document.createElement("div"),h=document.documentElement;d.style.display="flex";d.style.flexDirection="column";d.style.rowGap="1px";d.appendChild(document.createElement("div"));d.appendChild(document.createElement("div"));h.appendChild(d);var ok=d.scrollHeight===1;h.removeChild(d);if(!ok)h.className+=" no-flexgap"})();</script>
+<title>Xadrez Maker — jogo do Ateliê MAKER</title>
+<meta name="description" content="Aprenda xadrez em doze lições curtas e jogue contra o computador ou com outra pessoa. Grátis e sem internet.">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../compat.css">
+<link rel="stylesheet" href="../jogos.css">
+<link rel="stylesheet" href="../../enxuto.css?v=7">
+<style>
+[hidden]{display:none!important}
+.jg .mesa{margin-top:24px}.op{margin:0 0 6px;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;margin:0 -8px 12px 0}.seg button{margin:0 8px 8px 0;padding:11px 14px;background:#fff;color:var(--ink);border:2.5px solid var(--ln);box-shadow:none;letter-spacing:0;text-transform:none;font-size:14px}
+.seg button:hover{background:var(--cream)}.seg button:active{transform:none;box-shadow:none}.seg button.sel{background:var(--ink);color:#fff}
+.mini{margin-top:18px}.mini button{padding:6px 0;margin:0 18px 0 0;background:none;color:var(--ink);box-shadow:none;border:0;letter-spacing:0;text-transform:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}.mini button:hover{background:none;color:var(--blue)}.mini button:active{transform:none;box-shadow:none}.mini button:disabled{opacity:.4}
+button:disabled{opacity:.45;cursor:not-allowed}
+.abas{display:flex;margin:26px 0 0;border-bottom:2.5px solid var(--ln)}
+.abas button{flex:1 1 0;margin-right:8px;padding:14px 6px 12px;background:#fff;color:var(--ink);border:2.5px solid var(--ln);border-bottom:0;border-radius:12px 12px 0 0;box-shadow:none;font-family:var(--display);font-weight:400;font-size:22px;letter-spacing:0;text-transform:none;text-align:center;justify-content:center}
+.abas button:last-child{margin-right:0}.abas button:hover{background:var(--cream)}.abas button:active{transform:none;box-shadow:none}
+.abas button:nth-child(1)[aria-selected=true]{background:var(--sun)}.abas button:nth-child(2)[aria-selected=true]{background:var(--sky2)}
+.tab{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:600px;margin:0 auto;border:4px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--ln);user-select:none;-webkit-user-select:none}
+.cs{position:relative;display:block;width:100%;height:0;padding:0 0 100%;margin:0;border:0;border-radius:0;box-shadow:none;touch-action:manipulation;overflow:visible}.cs:active{transform:none;box-shadow:none}
+.cl,.cl:hover{background:#f6e9bd}.es,.es:hover{background:#5fb0d6}.cs.ult::before,.cs.dica::before,.cs.xq::before,.cs.sel::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0}
+.cs.ult::before{background:rgba(236,201,42,.55)}.cs.dica::before{background:rgba(91,184,93,.75)}.cs.xq::before{background:rgba(229,72,59,.8)}.cs.sel::before{background:#ee7f2d}
+.cs.vai::after{content:"";position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:rgba(30,31,29,.45)}.cs.tm::after{content:"";position:absolute;left:4%;top:4%;right:4%;bottom:4%;border:5px solid rgba(30,31,29,.6);border-radius:50%}
+.cs:focus-visible{outline:4px solid #1e1f1d;outline-offset:-4px;z-index:2}
+.cs .pc{position:absolute;left:4%;top:4%;width:92%;height:92%;pointer-events:none;transition:transform .22s ease-out}.cs.vai .lp{opacity:.75}
+.cn,.cl2{position:absolute;font-family:var(--mono);font-style:normal;font-weight:600;font-size:12px;line-height:1;color:#1e1f1d;opacity:.7;pointer-events:none}.cn{left:3px;top:3px}.cl2{right:3px;bottom:3px}
+.pc{stroke:#1e1f1d;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.pc .t{fill:none;stroke-width:4}.br{fill:#fffdf6}.br .o{fill:#1e1f1d;stroke:none}.br .luz{fill:#ecc92a}
+.pr{fill:#2b2c29}.pr .t{stroke:#fffdf6}.pr .o{fill:#fffdf6;stroke:none}.pr .luz{fill:#e5483b}
+.cx{fill:#ddb079}.cx path{fill:#f4e6b4;stroke-width:4}.lp{fill:#ecc92a}.lp path:last-child{fill:none}
+.pensa{display:inline-block;margin:0 0 10px;font-family:var(--mono);font-weight:600;font-size:14px}
+.cap{margin:0 auto 16px;max-width:600px}.cap div{display:flex;flex-wrap:wrap}.cap .pc{width:30px;height:30px;margin-right:-6px}
+.promo{max-width:600px;margin:14px auto 0;padding:14px 16px;background:var(--sun);border:2.5px solid var(--ln);border-radius:10px}.promo p{margin:0 0 8px;font-weight:700}.promo button{margin-right:8px;padding:4px;background:#8fd0e0;border:2.5px solid var(--ln);box-shadow:none}.promo .pc{display:block;width:56px;height:56px}
+.lances{list-style:none;margin:0 0 4px;padding:10px 14px;max-height:124px;overflow:auto;background:#fff;border:2.5px solid var(--ln);border-radius:8px;font-family:var(--mono);font-size:14px;line-height:1.7}.lances li{display:inline-block;margin-right:14px}
+#s-aprender .mapa{grid-template-columns:repeat(12,minmax(0,1fr))}
+@media (max-width:480px){#s-aprender .mapa{grid-template-columns:repeat(6,minmax(0,1fr))}.abas button{font-size:19px}.cn,.cl2{font-size:10px}.tab{border-width:3px}}
+@media (prefers-reduced-motion:reduce){.cs .pc{transition:none}}
+</style>
+</head>
+<body class="page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="f1" viewBox="0 0 100 100"><g stroke="#6b3a1e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#8fcf9f" d="M24 30C8 33 3 62 14 78C23 74 29 58 31 42Z"/><path fill="#8fcf9f" d="M76 30C92 33 97 62 86 78C77 74 71 58 69 42Z"/>
+      <path fill="#c9ecc7" d="M27 30C36 18 64 18 73 30C84 46 82 72 69 82C58 90 42 90 31 82C18 72 16 46 27 30Z"/>
+      <path fill="none" d="M33 44L45 48M67 44L55 48"/><circle cx="41" cy="55" r="3" fill="#6b3a1e" stroke="none"/><circle cx="59" cy="55" r="3" fill="#6b3a1e" stroke="none"/><path fill="none" d="M44 70Q50 74 56 70"/></g></symbol>
+    <symbol id="f2" viewBox="0 0 100 100"><g stroke="#6b3a1e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#e66d9f" d="M22 30C10 16 3 36 11 50C18 48 22 42 25 36Z"/><path fill="#e66d9f" d="M78 30C90 16 97 36 89 50C82 48 78 42 75 36Z"/>
+      <path fill="#f9b6d3" d="M26 32C32 16 68 16 74 32C90 38 92 64 78 78C66 92 34 92 22 78C8 64 10 38 26 32Z"/>
+      <ellipse cx="39" cy="52" rx="3" ry="4.2" fill="#6b3a1e" stroke="none"/><ellipse cx="61" cy="52" rx="3" ry="4.2" fill="#6b3a1e" stroke="none"/>
+      <ellipse cx="50" cy="69" rx="6.5" ry="7.5" fill="#6b3a1e"/><ellipse cx="50" cy="72" rx="3.6" ry="3" fill="#f27a7a" stroke="none"/>
+      <circle cx="30" cy="63" r="4" fill="#f27a7a" stroke="none" opacity=".6"/><circle cx="70" cy="63" r="4" fill="#f27a7a" stroke="none" opacity=".6"/></g></symbol>
+    <symbol id="f3" viewBox="0 0 100 100"><g stroke="#6b3a1e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#55bfb4" d="M27 30C9 34 6 70 19 86C28 80 31 58 33 42Z"/><path fill="#55bfb4" d="M73 30C91 34 94 70 81 86C72 80 69 58 67 42Z"/>
+      <path fill="#b4efe8" d="M28 30C36 19 64 19 72 30C82 46 80 70 68 80C58 88 42 88 32 80C20 70 18 46 28 30Z"/>
+      <path fill="none" d="M35 53Q40 47 45 53M55 53Q60 47 65 53"/><path fill="none" d="M40 66Q50 77 60 66"/>
+      <circle cx="31" cy="62" r="3.6" fill="#f5a3b4" stroke="none" opacity=".7"/><circle cx="69" cy="62" r="3.6" fill="#f5a3b4" stroke="none" opacity=".7"/></g></symbol>
+
+    <symbol id="i1" viewBox="0 0 100 80"><g stroke="#d24f3a" stroke-width="2.2" stroke-linejoin="round"><polygon fill="#e9dcc0" points="50,52 92,30 92,44 50,66"/><polygon fill="#fffaf0" points="8,30 50,52 50,66 8,44"/><polygon fill="#f7ecd6" points="50,8 92,30 50,52 8,30"/><polygon fill="#14214a" points="50,17 79,31 50,45 21,31"/><polygon fill="#f2922e" stroke="none" points="42,26 58,31 44,38"/></g></symbol>
+    <symbol id="i2" viewBox="0 0 100 80"><g stroke="#d24f3a" stroke-width="2.2" stroke-linejoin="round"><polygon fill="#7bbfd6" points="50,52 92,30 92,44 50,66"/><polygon fill="#fffaf0" points="8,30 50,52 50,66 8,44"/><polygon fill="#cdeaf2" points="50,8 92,30 50,52 8,30"/><polygon fill="#fffaf0" points="30,27 36,24 40,27 46,24 52,27 46,30 52,33 46,36 40,33 34,36 28,33 34,30"/><ellipse cx="66" cy="28" rx="6" ry="3.4" fill="#f2922e"/><ellipse cx="76" cy="33" rx="6" ry="3.4" fill="#2f86b0"/></g></symbol>
+    <symbol id="i3" viewBox="0 0 100 80"><g stroke="#d24f3a" stroke-width="2.2" stroke-linejoin="round"><polygon fill="#5fa86a" points="50,52 92,30 92,44 50,66"/><polygon fill="#e9f5d8" points="8,30 50,52 50,66 8,44"/><polygon fill="#8fd35c" points="50,8 92,30 50,52 8,30"/><polygon fill="#14214a" points="50,20 70,30 50,40 30,30"/><g fill="#fbdf4b" stroke-width="1.4"><polygon points="20,31 25,28 29,30 24,33"/><polygon points="26,34 31,31 35,33 30,36"/><polygon points="68,36 73,33 77,35 72,38"/><polygon points="74,32 79,29 83,31 78,34"/></g></g></symbol>
+    <symbol id="cf-bolt" viewBox="0 0 24 32"><polygon points="14,1 2,18 11,18 8,31 22,12 13,12" fill="#fbdf4b" stroke="#d24f3a" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="cf-cube" viewBox="0 0 30 34"><g stroke="#d24f3a" stroke-width="1.8" stroke-linejoin="round"><polygon points="15,2 28,9 15,16 2,9" fill="#f7ecd6"/><polygon points="2,9 15,16 15,32 2,25" fill="#fffaf0"/><polygon points="15,16 28,9 28,25 15,32" fill="#ead9b5"/></g></symbol>
+    <symbol id="cf-tri" viewBox="0 0 30 30"><polygon points="4,24 27,16 13,2" fill="#a6d8e6" stroke="#d24f3a" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="cf-note" viewBox="0 0 26 32"><path d="M9 5L21 2V21" fill="none" stroke="#14214a" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="6.5" cy="25" rx="5.5" ry="4" fill="#14214a"/><ellipse cx="18.5" cy="22" rx="5.5" ry="4" fill="#14214a"/></symbol>
+    <symbol id="cf-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#f2922e" stroke-width="4"/><circle cx="12" cy="12" r="10.5" fill="none" stroke="#d24f3a" stroke-width="1.2"/></symbol>
+    <symbol id="cloud" viewBox="0 0 120 70"><g stroke="#d24f3a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#e6f4f8" d="M24 62C6 62 2 40 20 36C18 16 42 10 52 26C60 6 94 10 92 34C112 30 120 56 100 62Z"/><path fill="none" d="M30 50C36 44 44 44 48 48M66 40C72 34 80 36 82 42"/></g></symbol>
+  </defs>
+</svg>
+<main class="desk">
+<div class="bg" aria-hidden="true">
+<i class="blob" style="left:-3%;top:22%;width:380px;height:380px"></i>
+<i class="blob" style="left:66%;top:18%;width:300px;height:300px"></i>
+<i class="blob" style="left:-6%;top:66%;width:260px;height:260px"></i>
+<i class="blob" style="left:78%;top:52%;width:360px;height:360px"></i>
+<i class="blob" style="left:30%;top:2%;width:200px;height:200px"></i>
+<svg class="cf" style="left:4%;top:20%;width:26px;height:35px;transform:rotate(25deg)"><use href="#cf-bolt"/></svg>
+
+<svg class="cf" style="left:7%;top:41%;width:26px;height:26px;transform:rotate(-19deg)"><use href="#cf-tri"/></svg>
+
+<svg class="cf" style="left:3%;top:70%;width:22px;height:22px;transform:rotate(-24deg)"><use href="#cf-ring"/></svg>
+
+
+
+
+
+
+
+
+
+
+<svg class="cf" style="left:94%;top:35%;width:26px;height:35px;transform:rotate(-10deg)"><use href="#cf-bolt"/></svg>
+<svg class="cf" style="left:90%;top:48%;width:33px;height:37px;transform:rotate(7deg)"><use href="#cf-cube"/></svg>
+<svg class="cf" style="left:95%;top:62%;width:26px;height:26px;transform:rotate(3deg)"><use href="#cf-tri"/></svg>
+
+
+
+
+
+
+<svg class="cf" style="left:92%;top:13%;width:25px;height:25px;transform:rotate(-10deg)"><use href="#cf-ring"/></svg>
+<svg class="cf" style="left:2%;top:48%;width:20px;height:27px;transform:rotate(2deg)"><use href="#cf-bolt"/></svg>
+<svg class="cf" style="left:97%;top:22%;width:29px;height:33px;transform:rotate(-29deg)"><use href="#cf-cube"/></svg>
+
+
+<svg class="cf" style="left:8%;top:12%;width:19px;height:19px;transform:rotate(24deg)"><use href="#cf-ring"/></svg>
+
+<i class="dt" style="left:4%;top:15%;width:8px;height:8px;background:#f6a9b8"></i>
+
+
+
+
+
+
+<i class="dt" style="left:92%;top:27%;width:6px;height:6px;background:#8fd35c"></i>
+
+
+
+<i class="dt" style="left:95%;top:31%;width:12px;height:12px;background:#a6d8e6"></i>
+
+
+<i class="dt" style="left:2%;top:49%;width:10px;height:10px;background:#f2922e"></i>
+<i class="dt" style="left:4%;top:41%;width:8px;height:8px;background:#fbdf4b"></i>
+
+
+
+
+
+
+
+
+
+</div>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="../../">Ateliê MAKER</a>
+    <div class="links"><a href="../../">O ateliê</a><a href="../../cursos.html">Cursos</a><a href="../../escolas.html">Escolas</a><a href="../../projetos.html">Projetos</a><a href="../../jogos.html" aria-current="page">Jogos</a><a href="../../contato.html">Contato</a></div>
+  </nav>
+  <div class="jg">
+  <header class="hero">
+    <h1>Aprenda a jogar <mark>xadrez</mark></h1>
+    <p class="lede">Doze lições curtas, uma peça de cada vez. Depois jogue contra o computador ou com alguém do seu lado.</p>
+  </header>
+  <div class="abas" id="abas" role="tablist" aria-label="Partes do jogo"><button type="button" role="tab" data-a="aprender" aria-selected="true">Aprender</button><button type="button" role="tab" data-a="jogar" aria-selected="false">Jogar</button></div>
+  <section id="s-aprender" aria-label="Aprender">
+    <div class="mesa"><div><div class="tab" id="tabA" role="group" aria-label="Tabuleiro da lição"></div></div>
+      <div><p class="missao" id="missao" aria-live="polite"></p><div class="btnrow"><button type="button" class="cream" id="deNovo">Recomeçar a lição</button></div><p class="fala" id="fala" aria-live="polite"></p><div class="vitoria" id="vitoria" hidden></div></div></div>
+    <nav class="mapa" id="mapa" aria-label="Lições"></nav>
+  </section>
+  <section id="s-jogar" aria-label="Jogar" hidden>
+    <div class="mesa"><div><div class="tab" id="tabJ" role="group" aria-label="Tabuleiro da partida"></div><div class="promo" id="promo" hidden></div></div>
+      <div><p class="fala" id="falaJ" aria-live="polite" style="margin-top:0"></p><p class="pensa" id="pensa" hidden style="margin-top:12px">O computador está pensando…</p><div class="vitoria" id="fimJ" hidden></div>
+        <div class="btnrow" style="margin:18px 0 22px"><button type="button" id="dica">Dica</button><button type="button" class="cream" id="volta">Voltar jogada</button></div>
+        <p class="op">Contra quem</p><div class="seg" id="modo" role="group" aria-label="Contra quem"><button type="button" data-v="pc">Computador</button><button type="button" data-v="2">Duas pessoas</button></div>
+        <div id="soPc"><p class="op">Nível</p><div class="seg" id="nivel" role="group" aria-label="Nível"><button type="button" data-v="0">Fácil</button><button type="button" data-v="1">Médio</button><button type="button" data-v="2">Difícil</button></div>
+        <p class="op">Suas peças</p><div class="seg" id="cor" role="group" aria-label="Suas peças"><button type="button" data-v="1">Brancas</button><button type="button" data-v="-1">Pretas</button></div></div>
+        <div class="cap" id="cap" aria-hidden="true" hidden></div><p class="op">Jogadas</p><ol class="lances" id="lances"></ol>
+        <div class="mini"><button type="button" id="nova">Nova partida</button><button type="button" id="vira">Virar o tabuleiro</button><button type="button" id="som">Desligar o som</button></div></div></div>
+  </section>
+  </div>
+</main>
+<footer class="rodape">
+  <a class="marca" href="../../"><img src="../../icons/logo-ateliemaker.svg" width="260" height="260" alt="Ateliê MAKER, materializamos o imaginário"></a>
+  <p class="falar"><a href="https://wa.me/5553981183795?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Ateli%C3%AA%20MAKER%20e%20gostaria%20de%20conversar."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19Z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg>WhatsApp</a><a href="https://www.instagram.com/ateliemaker/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3Z"/><circle cx="12" cy="13" r="3.6"/></svg>Instagram</a><a href="mailto:ateliemkr@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h18v13H3Z"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>ateliemkr@gmail.com</a></p>
+</footer>
+<script>window.APP={"nome": "Xadrez Maker", "icone": "icone-192.png", "arquivo": "../../baixar/xadrez-maker.html"};</script>
+<script src="../jogo.js"></script>
+<script src="../comum.js"></script>
+<script src="regras.js"></script>
+<script src="xadrez.js"></script>
+</body>
+</html>
