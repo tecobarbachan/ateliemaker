@@ -100,3 +100,6 @@ button:hover,.cta:hover{background:#f7954b}button:active,.cta:active{box-shadow:
 .aceno{transform-origin:318px 482px;animation:aceno .7s ease-in-out infinite alternate}@keyframes aceno{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 @media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.arte{max-width:380px}}
 @media (prefers-reduced-motion:reduce){.arte *{animation:none!important;transition:none!important}.lapis{display:none}.vidro{fill:#ffe45c}}
+
+/* celular: menu em duas linhas, mesmo com "Atividades e jogos" */
+@media (max-width:480px){.links{gap:7px}.links a{padding:8px 10px;font-size:11.5px;letter-spacing:.02em}.no-flexgap .links > *{margin-right:7px;margin-bottom:7px}}

@@ -9,13 +9,13 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="format-detection" content="telephone=no">
 <script>/* aparelhos antigos: detecta suporte a gap em flexbox */(function(){var d=document.createElement("div"),h=document.documentElement;d.style.display="flex";d.style.flexDirection="column";d.style.rowGap="1px";d.appendChild(document.createElement("div"));d.appendChild(document.createElement("div"));h.appendChild(d);var ok=d.scrollHeight===1;h.removeChild(d);if(!ok)h.className+=" no-flexgap"})();</script>
-<title>Jogos — Ateliê MAKER</title>
-<meta name="description" content="Três jogos educativos do Ateliê MAKER: circuitos elétricos, mistura de luzes e programação de robô. Grátis e funcionam sem internet.">
-<meta property="og:title" content="Jogos — Ateliê MAKER"><meta property="og:description" content="Três jogos educativos do Ateliê MAKER: circuitos elétricos, mistura de luzes e programação de robô. Grátis e funcionam sem internet."><meta property="og:type" content="website"><meta property="og:url" content="https://www.ateliemaker.com/jogos.html"><meta property="og:image" content="https://www.ateliemaker.com/jogo/capa-robo.jpg">
+<title>Atividades e jogos — Ateliê MAKER</title>
+<meta name="description" content="Atividades maker com papel, papelão e sucata, com ficha para imprimir, e seis jogos educativos do Ateliê MAKER. Tudo grátis.">
+<meta property="og:title" content="Atividades e jogos — Ateliê MAKER"><meta property="og:description" content="Atividades maker com papel, papelão e sucata, com ficha para imprimir, e seis jogos educativos do Ateliê MAKER. Tudo grátis."><meta property="og:type" content="website"><meta property="og:url" content="https://www.ateliemaker.com/jogos.html"><meta property="og:image" content="https://www.ateliemaker.com/atividades/capa.jpg">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="compat.css">
-<link rel="stylesheet" href="enxuto.css?v=7">
+<link rel="stylesheet" href="enxuto.css?v=8">
 <script src="app.js" defer></script>
 
 <style>
@@ -33,6 +33,19 @@
 .baixar{list-style:none;margin:14px 0 0;padding:0}.baixar li{margin:0 0 8px}.baixar a{color:var(--navy);font-weight:700}
 @media (max-width:1000px){.jogos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.jogos{grid-template-columns:minmax(0,1fr);max-width:520px}}
+.longe{margin:34px 0 0;padding:34px 30px 38px;background:var(--sun);background-image:radial-gradient(rgba(30,31,29,.13) 1.6px,transparent 1.8px);background-size:26px 26px;border:2.5px solid var(--ln);border-radius:16px;box-shadow:0 7px 0 var(--ln)}
+.longe h2{font-size:clamp(40px,6vw,72px);line-height:1;margin:0 0 10px}.longe .lede{color:var(--navy);margin:0 0 24px}
+.ativs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ativ{display:flex;flex-direction:column;background:#fff;border:2.5px solid var(--ln);border-radius:12px;overflow:hidden}
+.ativ .arte{display:flex;align-items:center;justify-content:center;height:190px;padding:16px;border-bottom:2.5px solid var(--ln)}
+.ativ .arte img{max-width:100%;max-height:158px;width:auto;height:auto;display:block;transition:transform .25s}.ativ:hover .arte img{transform:rotate(-3deg) scale(1.05)}
+.ativ .t{display:flex;flex-direction:column;flex:1 1 auto;padding:16px 16px 20px;background:#fffaf0}
+.ativ .meta{margin:0 0 6px;font-family:var(--mono);font-weight:600;font-size:12.5px}.ativ h3{font-family:var(--display);font-weight:400;font-size:25px;line-height:1.08;margin:0 0 8px;color:var(--navy)}
+.ativ p{margin:0 0 10px}.ativ .btnrow{margin-top:auto;padding-top:8px}.ativ .cta{padding-left:13px;padding-right:13px}
+.natela .lede{margin-bottom:0}
+@media (max-width:1100px){.ativs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.longe{padding:26px 16px 28px}.ativs{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.ativ .arte img{transition:none}.ativ:hover .arte img{transform:none}}
 </style>
 </head>
 <body class="page">
@@ -131,12 +144,23 @@
 </div>
   <nav class="nav" aria-label="Principal">
     <a class="brand" href="./">Ateliê MAKER</a>
-    <div class="links"><a href="./">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html">Escolas</a><a href="projetos.html">Projetos</a><a href="jogos.html" aria-current="page">Jogos</a><a href="contato.html">Contato</a></div>
+    <div class="links"><a href="./">O ateliê</a><a href="cursos.html">Cursos</a><a href="escolas.html">Escolas</a><a href="projetos.html">Projetos</a><a href="jogos.html" aria-current="page">Atividades e jogos</a><a href="contato.html">Contato</a></div>
   </nav>
   <header class="hero">
-    <h1>Jogue, erre e <mark>descubra.</mark></h1>
-    <p class="lede">Seis jogos grátis de eletrônica, luz, programação, música, estratégia e reflexo. Funcionam sem internet.</p>
+    <h1>Faça, jogue e <mark>descubra.</mark></h1>
+    <p class="lede">Quatro atividades para fazer com as mãos e seis jogos para a tela. Tudo grátis.</p>
   </header>
+  <section class="longe" id="casa" aria-labelledby="h-casa">
+    <h2 id="h-casa">Longe da tela</h2>
+    <p class="lede">Papel, papelão e sucata. Imprima a ficha, junte o material e mão na massa.</p>
+    <div class="ativs">
+      <article class="ativ"><a class="arte" href="faca-em-casa.html#caderno-de-ideias" tabindex="-1" aria-hidden="true"><img src="atividades/cad8.png" width="532" height="520" alt=""></a><div class="t"><p class="meta">papel e tesoura</p><h3>Caderno de ideias</h3><p>Uma folha vira um caderno de 8 páginas.</p><div class="btnrow"><a class="cta" href="faca-em-casa.html#caderno-de-ideias" aria-label="Fazer Caderno de ideias">Fazer</a><a class="cta cream" href="atividades/ficha-caderno-de-ideias.pdf" download aria-label="Baixar a ficha de Caderno de ideias em PDF">Ficha PDF</a></div></div></article>
+      <article class="ativ"><a class="arte" href="faca-em-casa.html#taumatropio" tabindex="-1" aria-hidden="true"><img src="atividades/tau5.png" width="640" height="336" alt=""></a><div class="t"><p class="meta">papelão e barbante</p><h3>Taumatrópio</h3><p>Dois desenhos, um giro, uma cena só.</p><div class="btnrow"><a class="cta" href="faca-em-casa.html#taumatropio" aria-label="Fazer Taumatrópio">Fazer</a><a class="cta cream" href="atividades/ficha-taumatropio.pdf" download aria-label="Baixar a ficha de Taumatrópio em PDF">Ficha PDF</a></div></div></article>
+      <article class="ativ"><a class="arte" href="faca-em-casa.html#robo-de-sucata" tabindex="-1" aria-hidden="true"><img src="atividades/rob5.png" width="640" height="517" alt=""></a><div class="t"><p class="meta">caixas e fita crepe</p><h3>Robô de sucata</h3><p>Caixas, rolos e tampinhas viram um robô.</p><div class="btnrow"><a class="cta" href="faca-em-casa.html#robo-de-sucata" aria-label="Fazer Robô de sucata">Fazer</a><a class="cta cream" href="atividades/ficha-robo-de-sucata.pdf" download aria-label="Baixar a ficha de Robô de sucata em PDF">Ficha PDF</a></div></div></article>
+      <article class="ativ"><a class="arte" href="faca-em-casa.html#mascara-de-papelao" tabindex="-1" aria-hidden="true"><img src="atividades/mas6.png" width="640" height="380" alt=""></a><div class="t"><p class="meta">papelão e guache</p><h3>Máscara de papelão</h3><p>Uma caixa de cereal ganha nariz e personalidade.</p><div class="btnrow"><a class="cta" href="faca-em-casa.html#mascara-de-papelao" aria-label="Fazer Máscara de papelão">Fazer</a><a class="cta cream" href="atividades/ficha-mascara-de-papelao.pdf" download aria-label="Baixar a ficha de Máscara de papelão em PDF">Ficha PDF</a></div></div></article>
+    </div>
+  </section>
+  <section class="sec natela" id="jogos"><h2>Na tela</h2><p class="lede">Eletrônica, luz, programação, música, estratégia e reflexo. Funcionam sem internet.</p></section>
   <section class="jogos" aria-label="Jogos">
     <article class="card y slab jogo-c"><a href="jogo/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-circuitos.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">20 fases · eletrônica</p><h2>Ligue o LED</h2><p>Puxe os cabos e faça a corrente dar a volta.</p><div class="btnrow"><a class="cta" href="jogo/">Jogar</a><a class="cta cream baixa" href="baixar/ligue-o-led.html" download aria-label="Baixar Ligue o LED">Baixar</a></div></div></article>
     <article class="card p slab jogo-c"><a href="jogo/luz/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-luz.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">15 fases + modo livre · luz e cor</p><h2>Laboratório da Luz</h2><p>Some vermelho, verde e azul até chegar na cor pedida.</p><div class="btnrow"><a class="cta" href="jogo/luz/">Jogar</a><a class="cta cream baixa" href="baixar/laboratorio-da-luz.html" download aria-label="Baixar Laboratório da Luz">Baixar</a></div></div></article>
@@ -144,10 +168,6 @@
     <article class="card p slab jogo-c"><a href="jogo/banda/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-banda.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">12 fases + composição + palco · música</p><h2>Banda Maker</h2><p>Aprenda ritmo e notas, monte a sua música e toque no palco.</p><div class="btnrow"><a class="cta" href="jogo/banda/">Jogar</a><a class="cta cream baixa" href="baixar/banda-maker.html" download aria-label="Baixar Banda Maker">Baixar</a></div></div></article>
     <article class="card y slab jogo-c"><a href="jogo/xadrez/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-xadrez.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">12 lições + partida · estratégia</p><h2>Xadrez Maker</h2><p>Aprenda peça por peça e jogue contra o computador ou a dois.</p><div class="btnrow"><a class="cta" href="jogo/xadrez/">Jogar</a><a class="cta cream baixa" href="baixar/xadrez-maker.html" download aria-label="Baixar Xadrez Maker">Baixar</a></div></div></article>
     <article class="card t slab jogo-c"><a href="jogo/corrida/" tabindex="-1" aria-hidden="true"><img src="jogo/capa-corrida.jpg" width="720" height="480" alt=""></a><div class="t"><p class="meta">6 etapas · reflexo</p><h2>Corrida de Papelão</h2><p>Monte o carrinho e ultrapasse os outros na chuva, na noite e na cerração.</p><div class="btnrow"><a class="cta" href="jogo/corrida/">Jogar</a><a class="cta cream baixa" href="baixar/corrida-de-papelao.html" download aria-label="Baixar Corrida de Papelão">Baixar</a></div></div></article>
-  </section>
-  <section class="sec" id="casa">
-    <h2>Longe da tela</h2>
-    <div class="texto"><p>Quatro atividades com papel, papelão e sucata, com ficha para imprimir. <a href="faca-em-casa.html">Fazer em casa</a></p></div>
   </section>
   <section class="sec" id="offline">
     <h2>Jogar sem internet</h2>
