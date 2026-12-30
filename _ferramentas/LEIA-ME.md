@@ -22,3 +22,7 @@ O site é feito de páginas simples, publicadas pelo GitHub Pages. Os jogos pode
 Se mudar `site.css` ou o `<style>` do `index.html`, gere de novo os ajustes para aparelhos antigos (iOS 12+, Android 5+):
 `npm i postcss autoprefixer` e depois `node _ferramentas/compat.js site.css compat.css`
 (para o index, copie o conteúdo do `<style>` para um arquivo e use a saída `compat-inicio.css`).
+
+## Contador de visitas
+
+As páginas e os jogos têm, antes de `</body>`, o contador do GoatCounter (conta `barbachan`, a mesma do barbachan.com.br). As visitas deste site aparecem no painel com `ateliemaker.com` na frente do endereço. Página nova precisa das mesmas linhas. Os arquivos de `baixar/` ficam sem o contador, para funcionarem sem internet.
